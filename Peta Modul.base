@@ -1,0 +1,47 @@
+filters:
+  and:
+    - file.inFolder("02 Modul")
+properties:
+  fase:
+    displayName: Fase
+  prioritas:
+    displayName: Prioritas
+  platform:
+    displayName: Platform
+  status:
+    displayName: Status
+  estimasi_hari:
+    displayName: Estimasi (hari)
+  tahap_owner:
+    displayName: Tahap di dok. owner
+views:
+  - type: table
+    name: Semua modul
+    groupBy:
+      property: note.fase
+      direction: ASC
+    order:
+      - file.name
+      - note.prioritas
+      - note.platform
+      - note.status
+      - note.estimasi_hari
+      - note.tahap_owner
+    summaries:
+      note.estimasi_hari: Sum
+  - type: table
+    name: Fase 1
+    filters:
+      and:
+        - 'note.fase != "Nanti"'
+    groupBy:
+      property: note.prioritas
+      direction: ASC
+    order:
+      - file.name
+      - note.fase
+      - note.platform
+      - note.status
+      - note.estimasi_hari
+    summaries:
+      note.estimasi_hari: Sum

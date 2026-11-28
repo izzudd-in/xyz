@@ -1,0 +1,17 @@
+---
+fase: Nanti
+platform: [app-petani]
+status: perlu-jawab
+tahap_owner: "1"
+---
+# M11 Pembukuan Tani (Usaha Tani Saya)
+
+**Di prototipe:** alur 4 langkah Rencana → Biaya → Penjualan → Untung. Biaya per jenis (bibit, pupuk, obat, tenaga, sewa lahan, dll.). Hasilnya untung/rugi, harga pokok, titik impas. Buku kas hanya bisa ditambah; koreksi dicatat sebagai entri pembalik. Uang dihitung dengan angka tepat (bukan float).
+
+**Kenapa ditunda:** di luar prioritas fase 1.
+
+**Perlu dijelaskan ke owner:** owner menaruh modul ini di **Tahap 1** dan menjadikannya pintasan di beranda. Data tanaman dari [[M03 Musim Tanam]] fase 1 menjadi dasarnya nanti, dan pesanan pupuk dari [[M16 Pasar Input (E-commerce)]] bisa otomatis masuk sebagai biaya.
+
+> [!question] Q-M11-1 · untuk: owner
+> Owner setuju pembukuan tani ditunda, padahal ada di Tahap 1 dokumen owner?
+> **Jawab:**

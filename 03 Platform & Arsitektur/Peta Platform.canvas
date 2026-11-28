@@ -1,0 +1,28 @@
+{
+  "nodes": [
+    {"id":"g-app","type":"group","x":0,"y":0,"width":560,"height":440,"label":"App Android · PrimePhos Tani (Flutter)","color":"4"},
+    {"id":"n-petani","type":"text","x":20,"y":50,"width":250,"height":370,"text":"## Mode Petani\n- Daftar & masuk OTP (M01)\n- Profil & persetujuan data (M01)\n- Petak saya (M02)\n- Tanaman aktif (M03)\n- Hasil uji tanah (M07)\n- Rekomendasi fosfat (M06)\n- Toko & pesanan (M16)\n- Pembayaran (M14)\n- Tanya AI (M04)"},
+    {"id":"n-petugas","type":"text","x":290,"y":50,"width":250,"height":370,"text":"## Mode Petugas / Kader\n*muncul kalau akun berperan petugas*\n- Antrean verifikasi (M22)\n- Daftar periksa + foto\n- Rekam batas petak GPS\n- Daftarkan petani (M01)\n- Isi hasil uji tanah (M07)\n- **Bisa dipakai tanpa sinyal**"},
+    {"id":"g-web","type":"group","x":0,"y":500,"width":560,"height":420,"label":"Web Admin (Flutter Web / Next.js)","color":"4"},
+    {"id":"n-ops","type":"text","x":20,"y":550,"width":520,"height":130,"text":"## Admin operasional MGI\nPengguna & peran · wilayah petugas · verifikasi & eskalasi · produk, stok, pesanan · ringkasan & audit\n(U01, M22, M16, M25)"},
+    {"id":"n-agr","type":"text","x":20,"y":700,"width":250,"height":200,"text":"## Agronom\n- Materi AI\n- Tabel dosis & kadar P₂O₅\n- Kotak rujukan AI\n\n(M04, M06)"},
+    {"id":"n-kios","type":"text","x":290,"y":700,"width":250,"height":200,"text":"## Kios mitra\n*hanya kalau Model B (Q-M16-1)*\n- Stok\n- Pesanan masuk\n\n(M16)"},
+    {"id":"n-srv","type":"text","x":700,"y":290,"width":340,"height":340,"color":"5","text":"## Server · Supabase\n- Login nomor HP + OTP\n- PostgreSQL + aturan akses (RLS)\n- Penyimpanan foto privat\n- Fungsi server: AI, webhook pembayaran, notifikasi\n- Staging & produksi\n\n(U02)"},
+    {"id":"n-otp","type":"text","x":1180,"y":100,"width":320,"height":110,"text":"**WhatsApp / SMS**\nOTP & notifikasi"},
+    {"id":"n-pg","type":"text","x":1180,"y":240,"width":320,"height":110,"text":"**Payment gateway berizin**\nQRIS / VA (kalau Q-M14-1 = B)"},
+    {"id":"n-llm","type":"text","x":1180,"y":380,"width":320,"height":110,"text":"**Penyedia AI (LLM)**\n+ basis pengetahuan dari agronom"},
+    {"id":"n-map","type":"text","x":1180,"y":520,"width":320,"height":110,"text":"**Peta & citra satelit**\nbatas petak"},
+    {"id":"n-fcm","type":"text","x":1180,"y":660,"width":320,"height":110,"text":"**Push notification**\nstatus pesanan, jawaban rujukan"},
+    {"id":"g-later","type":"group","x":0,"y":1000,"width":1500,"height":260,"label":"Fase berikutnya (belum dikerjakan)"},
+    {"id":"n-later","type":"text","x":20,"y":1050,"width":1460,"height":190,"text":"**App petani:** M05 Hama & penyakit · M08 Cuaca · M09 Satelit · M10 Edukasi · M11 Pembukuan · M12 Simulasi · M17 Pasar panen · M19 Logistik · M20 Komunitas · M24 Jasa\n\n**Portal web mitra:** Agronom & peneliti (M05, M23) · Koperasi (M18, M21) · Pembeli (M17) · Bank, pembayaran, asuransi (M13, M14 penuh, M15) · Dasbor pusat penuh (M25)"}
+  ],
+  "edges": [
+    {"id":"e1","fromNode":"g-app","fromSide":"right","toNode":"n-srv","toSide":"left"},
+    {"id":"e2","fromNode":"g-web","fromSide":"right","toNode":"n-srv","toSide":"left"},
+    {"id":"e3","fromNode":"n-srv","fromSide":"right","toNode":"n-otp","toSide":"left"},
+    {"id":"e4","fromNode":"n-srv","fromSide":"right","toNode":"n-pg","toSide":"left"},
+    {"id":"e5","fromNode":"n-srv","fromSide":"right","toNode":"n-llm","toSide":"left"},
+    {"id":"e6","fromNode":"n-srv","fromSide":"right","toNode":"n-map","toSide":"left"},
+    {"id":"e7","fromNode":"n-srv","fromSide":"right","toNode":"n-fcm","toSide":"left"}
+  ]
+}
