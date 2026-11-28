@@ -1,5 +1,8 @@
 # Agenda Rapat dengan Owner — Senin, 30 November 2026
 
+> [!info] Pratinjau untuk owner (tanpa pertanyaan, hanya pemahaman prototipe): [[PrimePhos Tani - Pemahaman Prototipe.pdf]]
+> Sumbernya ada di `sumber pdf/Pemahaman Prototipe.html`. Kalau isinya diubah, cetak ulang PDF-nya.
+
 ## Tujuan rapat
 1. Menyepakati **scope fase 1**: apa yang dikerjakan dan apa yang ditunda.
 2. Menjawab pertanyaan yang menentukan rancangan.

@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PrimePhos Tani — Pemahaman Prototipe</title>
+<style>
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm;
+  @bottom-left { content: "PrimePhos Tani · Pemahaman Prototipe"; font: 7.5pt "Segoe UI", Arial, sans-serif; color: #6E5847; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt "Segoe UI", Arial, sans-serif; color: #6E5847; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --g:#1B6B30; --g2:#2A7D3E; --gl:#EEF7E8; --gb:#CFE3C4; --ink:#2A1A10; --mut:#6E5847; --ln:#E6DCCE; --pp:#255A99; --ppl:#E6EEF8; --bg:#FBF8F3; --cr:#F3E3C3; --s:#4A2C1A; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.5pt; line-height: 1.5; color: var(--ink); }
+
+/* cover */
+.cover { height: 296mm; display: flex; flex-direction: column; break-after: page; }
+.cover-top { background: var(--g); color: #fff; padding: 34mm 22mm 20mm; flex: 1; display: flex; flex-direction: column; }
+.cover .eyebrow { font-size: 10pt; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+.cover .brand { font-size: 34pt; font-weight: 700; line-height: 1.1; margin-top: 6mm; }
+.cover .title { font-size: 22pt; font-weight: 300; margin-top: 2mm; }
+.cover .sub { font-size: 11pt; max-width: 135mm; margin-top: 10mm; opacity: .92; line-height: 1.55; }
+.cover .quote { margin-top: auto; font-size: 13pt; font-style: italic; border-left: 3px solid #fff; padding-left: 5mm; opacity: .95; }
+.cover-bottom { background: var(--bg); padding: 14mm 22mm 18mm; }
+.cover-bottom table.meta { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.cover-bottom table.meta td { padding: 2mm 0; border-bottom: 1px solid var(--ln); vertical-align: top; }
+.cover-bottom table.meta td:first-child { width: 42mm; color: var(--mut); }
+
+/* body */
+.newpage { break-before: page; }
+h1 { font-size: 16pt; color: var(--g); margin: 0 0 3mm; padding-bottom: 2mm; border-bottom: 2px solid var(--g); break-after: avoid; }
+h1 .no { color: var(--mut); font-weight: 400; margin-right: 2mm; }
+h2 { font-size: 11.5pt; color: var(--s); margin: 6mm 0 2mm; break-after: avoid; }
+h3 { font-size: 10pt; color: var(--g); margin: 0 0 1.5mm; }
+p { margin: 0 0 2.5mm; }
+.lead { color: var(--mut); font-size: 10pt; }
+ul { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+.mono { white-space: nowrap; font-family: Consolas, monospace; font-size: 8.5pt; background: var(--bg); border: 1px solid var(--ln); border-radius: 1mm; padding: 0 1mm; }
+.note { background: var(--ppl); border-left: 3px solid var(--pp); padding: 2.5mm 3.5mm; border-radius: 0 2mm 2mm 0; font-size: 9pt; margin: 2mm 0 4mm; break-inside: avoid; }
+
+table.t { width: 100%; border-collapse: collapse; margin: 1.5mm 0 4mm; font-size: 8.8pt; }
+table.t th { background: var(--g); color: #fff; text-align: left; padding: 1.8mm 2.2mm; font-weight: 600; }
+table.t td { padding: 1.6mm 2.2mm; border-bottom: 1px solid var(--ln); vertical-align: top; }
+table.t tr { break-inside: avoid; }
+table.t tr.grp td { background: var(--gl); color: var(--g); font-weight: 700; padding-top: 1.4mm; padding-bottom: 1.4mm; }
+table.t td.k { font-weight: 600; white-space: nowrap; }
+table.t.compact { font-size: 8.4pt; line-height: 1.38; }
+table.t.compact td { padding: 1.15mm 2mm; }
+table.t.compact tr.grp td { padding: 1mm 2mm; }
+table.t.small { font-size: 8pt; }
+table.t.small td, table.t.small th { padding: 1.4mm 1.6mm; }
+.never { color: #B42318; font-weight: 700; }
+
+.toc { list-style: none; padding: 0; margin: 2mm 0 7mm; columns: 2; column-gap: 10mm; }
+.toc li { padding: 1.2mm 0; border-bottom: 1px dotted var(--ln); break-inside: avoid; }
+.toc span { color: var(--mut); display: inline-block; width: 6mm; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; margin: 2mm 0 4mm; }
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5mm; margin: 2mm 0 4mm; }
+.card { border: 1px solid var(--ln); border-radius: 2.5mm; padding: 3.5mm; background: var(--bg); break-inside: avoid; }
+.card ul { margin: 0; }
+.card.pp { background: var(--ppl); border-color: #C9D8EE; }
+.card.pp h3 { color: var(--pp); }
+
+ol.prin { margin: 0; padding-left: 5mm; }
+ol.prin li { margin-bottom: 1.4mm; }
+
+.flow { display: flex; align-items: stretch; margin: 2mm 0 4mm; break-inside: avoid; }
+.step { flex: 1 1 0; background: var(--gl); border: 1px solid var(--gb); border-radius: 2mm; padding: 2.2mm 2.4mm; font-size: 8.3pt; line-height: 1.35; }
+.step .n { display: block; width: 5mm; height: 5mm; border-radius: 50%; background: var(--g); color: #fff; text-align: center; font-size: 7.5pt; line-height: 5mm; font-weight: 700; margin-bottom: 1.2mm; }
+.step.pp { background: var(--ppl); border-color: #C9D8EE; }
+.step.pp .n { background: var(--pp); }
+.arr { flex: 0 0 auto; display: flex; align-items: center; padding: 0 1mm; color: var(--g); font-weight: 700; font-size: 11pt; }
+
+.arch { display: grid; grid-template-columns: 1fr 9mm 1fr 9mm 1fr; align-items: stretch; margin: 2mm 0 5mm; break-inside: avoid; }
+.arch .box { border: 1.5px solid var(--g); border-radius: 2.5mm; padding: 3mm; background: #fff; font-size: 8.6pt; }
+.arch .box h3 { margin-bottom: 1.5mm; }
+.arch .box ul { margin: 0; padding-left: 4mm; }
+.arch .box.srv { border-color: var(--pp); background: var(--ppl); }
+.arch .box.srv h3 { color: var(--pp); }
+.arch .box.ext { border-style: dashed; border-color: var(--mut); background: var(--bg); }
+.arch .box.ext h3 { color: var(--s); }
+.arch .link { display: flex; align-items: center; justify-content: center; color: var(--mut); font-weight: 700; font-size: 12pt; }
+.closing { margin-top: 4mm; background: var(--gl); border: 1px solid var(--gb); border-radius: 2.5mm; padding: 3.5mm 5mm; break-inside: avoid; }
+.closing h3 { font-size: 11pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="eyebrow">Dokumen pratinjau</div>
+    <div class="brand">PrimePhos Tani</div>
+    <div class="title">Pemahaman Prototipe</div>
+    <div class="sub">Ringkasan rancangan owner yang kami pahami dari prototipe: produk, prinsip, peran pengguna, peta modul, alur layanan, perlindungan data, dan arsitektur teknis.</div>
+    <div class="quote">“Aplikasi untuk kesejahteraan petani — dari lahan sampai pasar.”</div>
+  </div>
+  <div class="cover-bottom">
+    <table class="meta">
+      <tr><td>Untuk</td><td>PT Madura Guano Industri</td></tr>
+      <tr><td>Disusun dari</td><td>Prototipe PrimePhos Tani edisi 2 dan Dokumen Rancangan v0.1 (27 November 2026)</td></tr>
+      <tr><td>Tanggal</td><td>28 November 2026</td></tr>
+      <tr><td>Keperluan</td><td>Bahan pertemuan Senin, 30 November 2026</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ============ 1–2 ============ -->
+<section>
+  <h1>Daftar isi</h1>
+  <ol class="toc">
+    <li><span>1</span>Tentang dokumen ini</li>
+    <li><span>2</span>Gambaran produk</li>
+    <li><span>3</span>Prinsip desain</li>
+    <li><span>4</span>Peran pengguna &amp; platform</li>
+    <li><span>5</span>Peta modul (M01–M25)</li>
+    <li><span>6</span>Alur layanan di prototipe</li>
+    <li><span>7</span>Perlindungan data &amp; hak akses</li>
+    <li><span>8</span>Arsitektur teknis</li>
+    <li><span>9</span>Langkah berikutnya</li>
+  </ol>
+
+  <h1><span class="no">1</span>Tentang dokumen ini</h1>
+  <p>Dokumen ini merangkum pemahaman kami atas prototipe PrimePhos Tani dan dokumen rancangannya. Tujuannya menyamakan gambaran bersama tentang produk yang dirancang owner sebelum membahas rencana pengerjaan.</p>
+  <p class="lead">Semua nama, angka, dan harga di prototipe adalah data contoh dan dikutip di sini sebagai ilustrasi.</p>
+
+  <h1 style="margin-top:7mm"><span class="no">2</span>Gambaran produk</h1>
+  <p><b>PrimePhos Tani</b> adalah aplikasi untuk kesejahteraan petani, <i>dari lahan sampai pasar</i>. Isinya terbagi menjadi tiga bagian besar:</p>
+  <div class="grid3">
+    <div class="card"><h3>Buku Tani</h3><ul><li>Identitas petani</li><li>Petak lahan</li><li>Musim tanam</li><li>Biaya, penjualan, untung-rugi</li></ul></div>
+    <div class="card"><h3>Ruang Belajar</h3><ul><li>Info tanaman</li><li>Hama &amp; penyakit</li><li>AI Tani</li><li>Pelajaran &amp; video</li><li>Komunitas</li></ul></div>
+    <div class="card"><h3>Rumah Dagang</h3><ul><li>Pasar input (pupuk, benih)</li><li>Pasar panen &amp; jual kolektif</li><li>Logistik &amp; jasa</li><li>Pembiayaan, pembayaran, asuransi lewat mitra berizin</li></ul></div>
+  </div>
+  <table class="t">
+    <tr><th style="width:42mm">Aspek</th><th>Rancangan</th></tr>
+    <tr><td class="k">Uji coba pertama</td><td>Kabupaten Mojokerto, Jawa Timur — Kecamatan Kemlagi (20 desa)</td></tr>
+    <tr><td class="k">Negara</td><td>Indonesia (IDR) dan Kamboja (KHR/USD)</td></tr>
+    <tr><td class="k">Susunan wilayah</td><td>Indonesia: Provinsi › Kabupaten/Kota › Kecamatan › Desa<br>Kamboja: Provinsi › Distrik › Komune/Sangkat › Desa</td></tr>
+    <tr><td class="k">Bahasa</td><td>Indonesia, Inggris, Khmer. Video pelajaran juga dibuat dalam bahasa Jawa.</td></tr>
+    <tr><td class="k">Produk unggulan</td><td>Pupuk fosfat alam <b>PrimePhos</b> (kemasan karung 50 kg)</td></tr>
+  </table>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="newpage">
+  <h1><span class="no">3</span>Prinsip desain</h1>
+  <p class="lead">Tiga belas prinsip yang dijaga di semua fitur. Prinsip ini sekaligus menjadi acuan saat memeriksa kode.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Data milik petani</h3>
+      <ol class="prin">
+        <li value="1">Data hanya dibagikan ke pihak lain kalau petani setuju, untuk <i>tujuan tertentu</i>. Persetujuan bisa dicabut kapan saja, dan berbagi data langsung berhenti. Petani bisa mengunduh semua datanya dan meminta datanya dihapus.</li>
+        <li value="2">NIK tidak wajib. Nomor HP anggota tidak pernah ditampilkan ke anggota lain. Titik GPS petak bersifat pribadi.</li>
+        <li value="3">Lokasi persis petak tidak pernah dibuka ke pembeli, peringatan wilayah, atau komunitas.</li>
+        <li value="11">Laporan pusat hanya berupa agregat. Kelompok berisi kurang dari 10 orang disembunyikan, dan setiap ekspor tercatat di audit.</li>
+        <li value="13">Target cakupan petugas tidak boleh mengalahkan persetujuan petani atau kebenaran data.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Saran yang jujur</h3>
+      <ol class="prin">
+        <li value="4">AI tidak menebak tanpa sumber. Setiap jawaban menyebut sumbernya. Kalau AI tidak yakin, ia bilang “belum pasti” dan meneruskan kasusnya ke agronom. Kalau datanya tidak ada, AI bilang “Bukti tidak tersedia”.</li>
+        <li value="8">Bebas merek. Tidak ada kewajiban membeli merek tertentu, dan aplikasi menampilkan pembanding (misalnya SP-36) dalam harga per kg P<sub>2</sub>O<sub>5</sub>.</li>
+        <li value="9">Pengendalian Hama Terpadu: cara budidaya, lalu hayati, lalu obat kimia sebagai pilihan terakhir. Obat kimia hanya yang terdaftar di Kementan dan dipakai sesuai label.</li>
+        <li value="12">Perkiraan bukan jaminan. Simulasi, perkiraan panen, dan NDVI selalu diberi keterangan batasannya.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Uang &amp; riwayat</h3>
+      <ol class="prin">
+        <li value="5">Aplikasi tidak memegang uang. Pembayaran, kredit, dan asuransi hanya lewat lembaga berizin, dan status baru berubah setelah ada konfirmasi resmi mitra. Keputusan kredit dan klaim selalu dibuat lembaganya.</li>
+        <li value="6">Riwayat jujur. Catatan yang dibatalkan tetap terlihat (dicoret). Koreksi buku kas dicatat sebagai entri pembalik. Notulen dan data uji lapang hanya bisa direvisi dengan jejak.</li>
+        <li value="7">Uang dihitung tepat dengan angka desimal tepat atau bilangan bulat rupiah.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Dipakai di lapangan</h3>
+      <ol class="prin">
+        <li value="10">Bisa dipakai tanpa sinyal. Pencatatan tetap jalan saat offline dan tersinkron saat ada sinyal. Data yang sudah lama (misalnya cuaca) diberi tanda “tidak terbaru” beserta jamnya.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="newpage">
+  <h1><span class="no">4</span>Peran pengguna &amp; platform</h1>
+  <p>Prototipe mengenal delapan peran. Petani dan petugas lapangan memakai aplikasi Android, sedangkan mitra memakai portal web.</p>
+  <table class="t">
+    <tr><th style="width:44mm">Peran</th><th style="width:30mm">Platform</th><th style="width:28mm">Layar awal</th><th>Fungsi utama</th></tr>
+    <tr><td class="k">Petani</td><td>Aplikasi Android (5 tab)</td><td>Beranda</td><td>Buku tani, AI, pasar, profil</td></tr>
+    <tr><td class="k">Petugas lapangan / kader</td><td>Aplikasi Android</td><td>Antrean tugas</td><td>Verifikasi anggota, pemetaan petak, pendaftaran dibantu</td></tr>
+    <tr><td class="k">Agronom &amp; peneliti</td><td>Portal web</td><td>Rujukan AI</td><td>Memastikan diagnosis, peringatan wilayah, uji lapang</td></tr>
+    <tr><td class="k">Koperasi</td><td>Portal web</td><td>Anggota</td><td>Anggota, rapat &amp; notulen, batch jual kolektif</td></tr>
+    <tr><td class="k">Toko input</td><td>Portal web</td><td>Stok</td><td>Stok, harga, pesanan</td></tr>
+    <tr><td class="k">Pembeli</td><td>Portal web</td><td>Permintaan</td><td>Permintaan, kontrak, pengiriman</td></tr>
+    <tr><td class="k">Bank, pembayaran, asuransi</td><td>Portal web (sandbox)</td><td>Pengajuan</td><td>Pengajuan modal, rekonsiliasi pembayaran, klaim</td></tr>
+    <tr><td class="k">Pusat</td><td>Portal web</td><td>Dasbor</td><td>Dasbor wilayah agregat, jejak audit</td></tr>
+  </table>
+  <div class="note">Di prototipe, semua peran bisa dicoba dari satu layar. Di aplikasi sungguhan, <b>peran ditentukan oleh akun</b> dan hanya bisa diberikan oleh admin pusat.</div>
+
+  <h2>Bentuk tampilan</h2>
+  <div class="grid2">
+    <div class="card"><h3>Aplikasi Android</h3><ul><li>Layar berbentuk kolom HP</li><li>Petani: 5 tab — Beranda, Lahan, AI, Pasar, Profil</li><li>Petugas: antrean tugas, bisa bekerja tanpa sinyal</li></ul></div>
+    <div class="card"><h3>Portal web</h3><ul><li>Tampilan dengan menu samping (sidebar)</li><li>Satu portal untuk tiap jenis mitra: agronom, koperasi, toko, pembeli, bank/pembayaran/asuransi, pusat</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section class="newpage">
+  <h1><span class="no">5</span>Peta modul (M01–M25) <span style="font-size:9.5pt;font-weight:400;color:var(--mut)">· dikelompokkan menurut fungsinya</span></h1>
+  <table class="t compact">
+    <thead><tr><th style="width:12mm">No</th><th style="width:36mm">Modul</th><th>Isi di prototipe</th><th style="width:32mm">Pengguna</th></tr></thead>
+    <tr class="grp"><td colspan="4">Identitas &amp; lahan</td></tr>
+    <tr><td>M01</td><td class="k">Identitas petani</td><td>Daftar mandiri atau dibantu kader, masuk dengan kode OTP, profil, nomor anggota, kartu anggota, persetujuan data</td><td>Petani, petugas</td></tr>
+    <tr><td>M02</td><td class="k">Manajemen lahan</td><td>Petak saya, status milik/sewa, sketsa batas petak, status verifikasi petak</td><td>Petani, petugas</td></tr>
+    <tr><td>M03</td><td class="k">Musim tanam</td><td>Kalender musim per tanaman, rencana tanam, tugas mingguan, tutup musim</td><td>Petani</td></tr>
+    <tr class="grp"><td colspan="4">Budidaya &amp; pengetahuan</td></tr>
+    <tr><td>M04</td><td class="k">Asisten AI</td><td>Tanya jawab teks &amp; suara, sumber di setiap jawaban, saran pada catatan gangguan, rujukan ke agronom</td><td>Petani, agronom</td></tr>
+    <tr><td>M05</td><td class="k">Hama &amp; penyakit</td><td>Pustaka hama/penyakit, catatan gangguan dengan foto, diagnosis agronom, tindakan &amp; hasilnya</td><td>Petani, agronom</td></tr>
+    <tr><td>M06</td><td class="k">Pupuk &amp; nutrisi</td><td>Rencana pupuk dari hasil uji tanah: tahap dasar &amp; susulan, jumlah, tanggal, pembanding per kg P<sub>2</sub>O<sub>5</sub></td><td>Petani</td></tr>
+    <tr><td>M07</td><td class="k">Kesuburan tanah</td><td>Hasil uji tanah (parameter, nilai, satuan, metode), permintaan uji baru</td><td>Petani</td></tr>
+    <tr><td>M08</td><td class="k">Cuaca &amp; iklim</td><td>Prakiraan 5 hari per petak dan peringatan cuaca</td><td>Petani</td></tr>
+    <tr><td>M09</td><td class="k">Pantauan satelit</td><td>Indeks kehijauan (NDVI) per petak; citra berawan &gt; 40% disaring</td><td>Petani</td></tr>
+    <tr><td>M10</td><td class="k">Edukasi petani</td><td>Info tanaman 8 komoditas, pelajaran &amp; video yang bisa ditonton offline</td><td>Petani</td></tr>
+    <tr class="grp"><td colspan="4">Usaha tani &amp; keuangan</td></tr>
+    <tr><td>M11</td><td class="k">Pembukuan tani</td><td>Usaha tani saya (rencana, biaya, penjualan, untung) dan buku kas</td><td>Petani</td></tr>
+    <tr><td>M12</td><td class="k">Simulasi usaha</td><td>Simulasi untung-rugi dan titik impas</td><td>Petani</td></tr>
+    <tr><td>M13</td><td class="k">Pembiayaan bank</td><td>Pengajuan modal dengan data yang dipilih petani</td><td>Petani, bank</td></tr>
+    <tr><td>M14</td><td class="k">Pembayaran digital</td><td>Riwayat pembayaran dan rekonsiliasi lewat mitra berizin</td><td>Petani, mitra pembayaran</td></tr>
+    <tr><td>M15</td><td class="k">Asuransi pertanian</td><td>Asuransi panen, laporan kerusakan, klaim</td><td>Petani, asuransi</td></tr>
+    <tr class="grp"><td colspan="4">Rumah dagang</td></tr>
+    <tr><td>M16</td><td class="k">Pasar input</td><td>Toko terdekat, keranjang, pesanan; harga dikunci saat pesanan dibuat</td><td>Petani, toko</td></tr>
+    <tr><td>M17</td><td class="k">Pasar panen</td><td>Tawarkan panen, permintaan pembeli, kontrak, rincian harga bersih per kg</td><td>Petani, pembeli</td></tr>
+    <tr><td>M18</td><td class="k">Jual kolektif</td><td>Batch penjualan koperasi dan pembagian hasil</td><td>Petani, koperasi</td></tr>
+    <tr><td>M19</td><td class="k">Logistik</td><td>Angkut, jemur (dryer), giling, pelacakan</td><td>Petani</td></tr>
+    <tr><td>M24</td><td class="k">Jasa pertanian</td><td>Traktor, regu tanam, lab keliling, konsultasi</td><td>Petani</td></tr>
+    <tr class="grp"><td colspan="4">Komunitas &amp; kelembagaan</td></tr>
+    <tr><td>M20</td><td class="k">Komunitas</td><td>Grup per komoditas yang dimoderasi</td><td>Petani</td></tr>
+    <tr><td>M21</td><td class="k">Koperasi digital</td><td>Anggota, rapat, notulen, fee</td><td>Koperasi</td></tr>
+    <tr class="grp"><td colspan="4">Jaringan, riset &amp; pusat</td></tr>
+    <tr><td>M22</td><td class="k">Manajemen jaringan</td><td>Antrean tugas petugas, verifikasi anggota &amp; petak, cakupan wilayah</td><td>Petugas</td></tr>
+    <tr><td>M23</td><td class="k">Riset &amp; uji lapang</td><td>Protokol uji, perlakuan &amp; ulangan; versi ringan “perjalanan tanam” untuk petani</td><td>Agronom &amp; peneliti, petani</td></tr>
+    <tr><td>M25</td><td class="k">Dasbor pusat</td><td>Dasbor agregat per wilayah dan jejak audit</td><td>Pusat</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section class="newpage">
+  <h1><span class="no">6</span>Alur layanan di prototipe</h1>
+
+  <h2>6.1 Masuk &amp; mendaftar</h2>
+  <div class="flow">
+    <div class="step"><span class="n">1</span>Pilih negara</div><div class="arr">›</div>
+    <div class="step"><span class="n">2</span>Pilih bahasa</div><div class="arr">›</div>
+    <div class="step"><span class="n">3</span>Daftar, masuk, atau daftar dibantu kader</div><div class="arr">›</div>
+    <div class="step"><span class="n">4</span>Kode 6 angka lewat SMS/WhatsApp</div><div class="arr">›</div>
+    <div class="step"><span class="n">5</span>Nomor anggota dibuat otomatis</div><div class="arr">›</div>
+    <div class="step"><span class="n">6</span>Menunggu verifikasi kader</div>
+  </div>
+  <p>Formulir daftar berisi peran (petani atau mitra), nama lengkap, nomor HP/WhatsApp (boleh kosong bila didaftarkan kader), email (opsional), alamat berjenjang sampai desa, dan persetujuan data. Nomor anggota berformat <span class="mono">PPT-&lt;kode wilayah&gt;-&lt;urut&gt;</span>.</p>
+
+  <h2>6.2 Aplikasi petani: lima tab</h2>
+  <table class="t">
+    <tr><th style="width:24mm">Tab</th><th>Isi</th></tr>
+    <tr><td class="k">Beranda</td><td>Salam, tombol bicara ke AI, ringkasan cuaca, peringatan wilayah (contoh: “Waspada thrips · dipastikan agronom · radius 2 km”), pintasan Usaha tani / Perjalanan tanam / Info tanaman, tugas minggu ini, jadwal pupuk dasar &amp; produk unggulan</td></tr>
+    <tr><td class="k">Lahan</td><td>Daftar petak dengan status <i>Terverifikasi</i> atau <i>Menunggu kader</i>. Detail petak: tanaman, tanggal tanam &amp; perkiraan panen, kalender musim, uji tanah, rencana pupuk, perjalanan tanam, gangguan, NDVI</td></tr>
+    <tr><td class="k">AI</td><td>Tanya jawab teks dan suara (hasil transkripsi dikonfirmasi dulu). Setiap jawaban menyebut sumber; jawaban yang tidak pasti ditandai “Diteruskan ke agronom”</td></tr>
+    <tr><td class="k">Pasar</td><td>Toko input (PrimePhos &amp; input lain), pasar panen, jual kolektif, logistik, jasa pertanian</td></tr>
+    <tr><td class="k">Profil</td><td>Kartu anggota &amp; profil, persetujuan data (5 tujuan), usaha tani, simulasi, ajukan modal, riwayat pembayaran, asuransi, pelajaran, grup komunitas, koperasi</td></tr>
+  </table>
+
+  <h2>6.3 Dari lahan ke pupuk ke toko</h2>
+  <p>Alur yang menghubungkan data lahan dengan penjualan PrimePhos:</p>
+  <div class="flow">
+    <div class="step"><span class="n">1</span>Petak lahan &amp; tanaman tercatat</div><div class="arr">›</div>
+    <div class="step"><span class="n">2</span>Hasil uji tanah (parameter, satuan, metode)</div><div class="arr">›</div>
+    <div class="step"><span class="n">3</span>Rencana pupuk musim ini</div><div class="arr">›</div>
+    <div class="step pp"><span class="n">4</span>PrimePhos sebagai pupuk dasar, jumlah sesuai luas</div><div class="arr">›</div>
+    <div class="step pp"><span class="n">5</span>Pesan di toko terdekat</div><div class="arr">›</div>
+    <div class="step"><span class="n">6</span>Ambil &amp; bayar di toko</div>
+  </div>
+  <div class="note">Contoh di prototipe: petak cabai 0,25 ha dengan P tanah rendah → PrimePhos 250 kg (5 karung) sebagai pupuk dasar, dibenam saat olah tanah (dosis contoh 1.000 kg/ha), diikuti pupuk susulan 1 dan 2. Aplikasi membedakan P dan P<sub>2</sub>O<sub>5</sub> (P = P<sub>2</sub>O<sub>5</sub> × 0,436), dosis final ditetapkan agronom, dan pembanding pupuk P lain ditampilkan dalam harga per kg P<sub>2</sub>O<sub>5</sub>.</div>
+</section>
+
+<section class="newpage">
+  <h2 style="margin-top:0">6.4 Catatan gangguan, AI, dan agronom</h2>
+  <div class="flow">
+    <div class="step"><span class="n">1</span>Petani mencatat gangguan: jenis, gejala, foto</div><div class="arr">›</div>
+    <div class="step"><span class="n">2</span>AI memberi tebakan “belum pasti”</div><div class="arr">›</div>
+    <div class="step"><span class="n">3</span>Agronom memastikan diagnosis</div><div class="arr">›</div>
+    <div class="step"><span class="n">4</span>Petani mencatat tindakan; biaya masuk buku kas</div><div class="arr">›</div>
+    <div class="step"><span class="n">5</span>Hasil: membaik, sama, memburuk, atau sembuh</div>
+  </div>
+  <p>Status kasus: <i>Baru</i>, <i>Menunggu tindakan</i>, <i>Ditangani</i>, <i>Selesai</i>. Kasus yang sudah dipastikan bisa menjadi peringatan wilayah, yang dikirim ke petani sekitar tanpa nama dan tanpa lokasi persis.</p>
+
+  <h2>6.5 Usaha tani saya</h2>
+  <div class="flow">
+    <div class="step"><span class="n">1</span><b>Rencana</b><br>petak, tanaman, luas, tanggal tanam, umur panen, target hasil, perkiraan harga</div><div class="arr">›</div>
+    <div class="step"><span class="n">2</span><b>Biaya</b><br>bibit, pupuk, obat, tenaga, sewa lahan, air &amp; listrik, alat, angkut, lainnya</div><div class="arr">›</div>
+    <div class="step"><span class="n">3</span><b>Penjualan</b><br>berat, harga, potongan, jumlah diterima</div><div class="arr">›</div>
+    <div class="step"><span class="n">4</span><b>Untung</b><br>untung/rugi, harga pokok, untung per kg, kembali modal, titik impas</div>
+  </div>
+  <p>Rencana tanam petani juga dipakai kader untuk rekap rencana tanam desa dan mencari pembeli lebih awal.</p>
+
+  <h2>6.6 Petugas lapangan</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Antrean tugas</h3>
+      <ul><li>Verifikasi, kunjungan, eskalasi</li><li>Hanya untuk petani di wilayah tugasnya</li><li>Mendaftarkan petani baru</li><li>Cakupan wilayah per desa</li></ul>
+    </div>
+    <div class="card">
+      <h3>Daftar periksa verifikasi</h3>
+      <ul><li>Persetujuan sudah dibacakan</li><li>Nama sesuai keterangan warga</li><li>Petak ditemukan di lapangan</li><li>Tidak ada anggota ganda (dicek dari nomor HP)</li><li>GPS dicatat dengan berjalan keliling batas petak</li></ul>
+    </div>
+  </div>
+  <p>Hasilnya <i>Verifikasi</i> atau <i>Eskalasi</i> ke manajer wilayah. Data verifikasi tersimpan di HP dan tersinkron saat ada sinyal.</p>
+</section>
+
+<section class="newpage">
+  <h2 style="margin-top:0">6.7 Aturan di Rumah Dagang</h2>
+  <table class="t">
+    <tr><th style="width:32mm">Layanan</th><th>Aturan di prototipe</th></tr>
+    <tr><td class="k">Toko input</td><td>Harga dikunci saat pesanan dibuat. Stok dikunci supaya tidak terjual dobel. Status pesanan: Baru, Siap diambil, Dibatalkan.</td></tr>
+    <tr><td class="k">Pasar panen</td><td>Rincian harga bersih per kg = harga pembeli − sortasi &amp; kemas − angkut − fee koperasi − iuran dana stabilisasi (contoh: 2% dan 1%). Jumlah yang dijual tidak boleh melebihi perkiraan panen.</td></tr>
+    <tr><td class="k">Jual kolektif</td><td>Ikut secara sukarela, boleh mundur sampai 14 hari sebelum panen. Total pembagian selalu sama dengan total batch.</td></tr>
+    <tr><td class="k">Logistik &amp; jasa</td><td>Jadwal yang bentrok otomatis ditolak. Biaya pembatalan ditampilkan sebelum memesan.</td></tr>
+  </table>
+
+  <h2>6.8 Portal mitra (web)</h2>
+  <table class="t">
+    <tr><th style="width:36mm">Portal</th><th>Isi</th></tr>
+    <tr><td class="k">Agronom &amp; peneliti</td><td>Antrean rujukan (kasus, tebakan AI, status), memastikan diagnosis, mengirim peringatan wilayah tanpa nama. Uji lapang: protokol bernomor versi, sponsor diungkapkan, perlakuan &amp; kontrol, ulangan. Data mentah hanya bisa direvisi dengan jejak, dan hasil negatif tetap dipublikasikan.</td></tr>
+    <tr><td class="k">Koperasi</td><td>Daftar anggota dan status verifikasinya; rapat dengan kuorum, keputusan, hasil suara, dan notulen berjejak audit; batch jual kolektif.</td></tr>
+    <tr><td class="k">Toko input</td><td>Stok (produk, kemasan, harga, unggulan) dan pesanan masuk.</td></tr>
+    <tr><td class="k">Pembeli</td><td>Membuat permintaan; kontrak beli putus dengan harga per kelas; pengiriman per lot dengan label QR dan bukti foto. Pembeli melihat mutu dan jumlah per lot, tetapi tidak melihat lokasi petak.</td></tr>
+    <tr><td class="k">Bank, pembayaran, asuransi</td><td>Pengajuan modal hanya dengan persetujuan aktif dan data yang dipilih petani (luas, riwayat 2 musim, kontrak, ringkasan buku kas); rekonsiliasi pembayaran yang mengabaikan kejadian ganda; klaim asuransi dengan bukti foto, NDVI, dan cuaca. Dimulai dari sandbox.</td></tr>
+    <tr><td class="k">Pusat</td><td>Dasbor agregat per kecamatan (kelompok &lt; 10 disembunyikan), ekspor laporan tanpa nama, jejak audit (waktu, pelaku, aksi, objek).</td></tr>
+  </table>
+</section>
+
+<section class="newpage">
+  <h1><span class="no">7</span>Perlindungan data &amp; hak akses</h1>
+  <p>Aturan akses ditulis langsung di database (<i>Row Level Security</i>), bukan hanya di aplikasi, sehingga tetap berlaku walaupun aplikasi diakali.</p>
+  <table class="t small">
+    <tr><th>Data</th><th>Petani</th><th>Petugas</th><th>Agronom</th><th>Koperasi</th><th>Toko</th><th>Pembeli</th><th>Bank / asuransi</th><th>Pusat</th></tr>
+    <tr><td class="k">Profil &amp; HP</td><td>milik sendiri</td><td>wilayah tugas</td><td>–</td><td>anggotanya (tanpa HP)</td><td>–</td><td>–</td><td>jika setuju</td><td>–</td></tr>
+    <tr><td class="k">Petak &amp; GPS</td><td>milik sendiri</td><td>wilayah tugas</td><td>jika setuju</td><td>luas saja</td><td>–</td><td class="never">tidak pernah</td><td>luas, jika setuju</td><td>agregat</td></tr>
+    <tr><td class="k">Buku kas &amp; penjualan</td><td>milik sendiri</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>ringkasan, jika setuju</td><td>agregat</td></tr>
+    <tr><td class="k">Gangguan &amp; foto</td><td>milik sendiri</td><td>wilayah tugas</td><td>kasus yang dirujuk</td><td>–</td><td>–</td><td>–</td><td>bukti klaim, jika setuju</td><td>agregat</td></tr>
+    <tr><td class="k">Pesanan input</td><td>milik sendiri</td><td>–</td><td>–</td><td>–</td><td>tokonya</td><td>–</td><td>–</td><td>agregat</td></tr>
+    <tr><td class="k">Kontrak / lot</td><td>milik sendiri</td><td>–</td><td>–</td><td>batch koperasinya</td><td>–</td><td>kontraknya (tanpa lokasi)</td><td>–</td><td>agregat</td></tr>
+    <tr><td class="k">Jejak audit</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>baca saja</td></tr>
+  </table>
+  <ul>
+    <li>Mengacu pada UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi: dasar persetujuan, hak akses, hak koreksi, hak hapus, dan pemberitahuan kebocoran.</li>
+    <li>NIK, nomor HP, dan titik lokasi lahan dienkripsi saat disimpan dan dibatasi aturan akses. NIK dienkripsi lagi di tingkat kolom.</li>
+    <li>Setiap persetujuan punya versi kebijakan. Pencabutan langsung menghentikan akses dan tercatat di audit.</li>
+    <li>Data lokasi di foto (EXIF) dihapus sebelum foto dibagikan atau dipakai melatih AI.</li>
+    <li>Komunitas dimoderasi, ada tombol “Laporkan”, dan pesan pribadi hanya bisa dikirim kalau kedua pihak setuju.</li>
+  </ul>
+</section>
+
+<!-- ============ 8–9 ============ -->
+<section class="newpage">
+  <h1><span class="no">8</span>Arsitektur teknis</h1>
+  <p>Rancangan memakai <b>Flutter</b> untuk aplikasi Android dan portal web dalam satu kode, serta <b>Supabase</b> sebagai server.</p>
+  <div class="arch">
+    <div class="box">
+      <h3>Aplikasi · Flutter</h3>
+      <ul><li>Android: petani &amp; petugas, bisa offline</li><li>Web: portal mitra, agronom, koperasi, pusat</li><li>Database lokal + antrean sinkron</li></ul>
+    </div>
+    <div class="link">⇄</div>
+    <div class="box srv">
+      <h3>Server · Supabase</h3>
+      <ul><li>Login nomor HP + OTP</li><li>PostgreSQL + aturan akses (RLS)</li><li>Penyimpanan foto privat</li><li>Fungsi server: pengingat WhatsApp, webhook mitra, panggilan AI</li><li>Jadwal otomatis: pengingat &amp; rekap</li></ul>
+    </div>
+    <div class="link">→</div>
+    <div class="box ext">
+      <h3>Layanan luar</h3>
+      <ul><li>WhatsApp Business / SMS</li><li>Mitra berizin: bank, pembayaran, asuransi, pembeli</li><li>Layanan AI (LLM) + konten tinjauan agronom</li><li>Cuaca &amp; citra satelit</li></ul>
+    </div>
+  </div>
+  <h2>Kecerdasan buatan &amp; keamanan</h2>
+  <ul>
+    <li><b>AI teks:</b> model bahasa (LLM) yang mencari jawaban dari konten yang sudah ditinjau agronom. Wajib menyertakan sumber; kalau tidak yakin, membuat rujukan ke agronom.</li>
+    <li><b>AI foto (tahap berikutnya):</b> model Python dari kasus yang disetujui petani, tanpa nama dan lokasi persis.</li>
+    <li><b>Keamanan:</b> kunci rahasia hanya di server; foto di bucket privat, diakses lewat tautan berumur pendek.</li>
+  </ul>
+
+  <h2>Bekerja tanpa sinyal</h2>
+  <ul>
+    <li>Data disimpan dulu di HP dan dikirim berurutan saat ada sinyal. ID catatan dibuat di HP, jadi tidak bentrok dan kiriman ganda ditolak server.</li>
+    <li>Data keuangan dan riwayat hanya ditambah, tidak diubah, sehingga tidak ada konflik saat sinkron.</li>
+    <li>Foto disimpan di HP lalu diunggah belakangan. Konten bacaan dan prakiraan cuaca terakhir tersimpan untuk dibaca offline.</li>
+  </ul>
+
+  <h2>Integrasi mitra</h2>
+  <table class="t">
+    <tr><th style="width:32mm">Mitra</th><th>Aturan</th></tr>
+    <tr><td class="k">WhatsApp / SMS</td><td>OTP dan pengingat tugas. Pesan tidak memuat data sensitif.</td></tr>
+    <tr><td class="k">Bank</td><td>Hanya data yang disetujui petani. Keputusan masuk lewat webhook. Dimulai dari sandbox.</td></tr>
+    <tr><td class="k">Pembayaran</td><td>Webhook bertanda tangan. Kejadian ganda diabaikan. Status hanya berubah dari konfirmasi resmi.</td></tr>
+    <tr><td class="k">Asuransi</td><td>Aplikasi hanya meneruskan bukti; keputusan dibuat perusahaan asuransi.</td></tr>
+    <tr><td class="k">Cuaca / satelit</td><td>Sumber dan jam terbit data disimpan. Citra berawan &gt; 40% disaring.</td></tr>
+  </table>
+
+  <div class="closing">
+    <h3>9 · Langkah berikutnya</h3>
+    <p style="margin:0">Berdasarkan pemahaman ini, kami akan memaparkan usulan ruang lingkup fase 1, pembagian layanan aplikasi dan web, jadwal pengerjaan, dan biaya pada pertemuan Senin, 30 November 2026.</p>
+  </div>
+</section>
+
+</body>
+</html>
