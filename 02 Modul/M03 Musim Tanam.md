@@ -26,9 +26,20 @@ Di fase 1 hanya diambil bagian yang dibutuhkan rekomendasi pupuk: **tanaman apa,
 Kalender tugas, tugas mingguan di beranda, tutup musim, rekap rencana tanam desa.
 
 ## Pertanyaan
-> [!question] Q-M03-1 · untuk: owner
+> [!todo] Q-M03-1 · konfirmasi: owner
 > Komoditas apa saja di fase 1? Prototipe punya 8 (padi, cabai, jagung, bawang, dan lainnya). Rekomendasi: **3–4 komoditas utama di Kemlagi**, karena setiap komoditas butuh tabel dosis dan materi AI yang disetujui agronom.
-> **Jawab:**
+> **Jawab PM:** untuk saat ini pakai yang umum di mojokerto dulu aja, benar anda pakai 4 komoditas dulu saja dan sebutkan apa saja, biar saya konfirmasi ke owner lagi nanti
+> **Analisis:** Usulan 4 komoditas (dari berita Disperta & BPS Kab. Mojokerto, angka cek ulang):
+> 
+> | Komoditas | Alasan | Acuan dosis Kementan per kecamatan |
+> |---|---|---|
+> | **Padi** | Komoditas utama Kab. Mojokerto | Ada (lahan sawah) |
+> | **Jagung** | Palawija dengan produksi terbesar | Ada |
+> | **Tebu** | Perkebunan unggulan Mojokerto | Tidak ada di seri itu, perlu agronom |
+> | **Cabai** | Contoh di prototipe, hortikultura bernilai tinggi | Tidak ada, perlu agronom |
+> 
+> Alternatif: **kedelai** menggantikan tebu atau cabai. Acuan Kementan-nya ada, tapi produksinya di Mojokerto kecil. Makin banyak komoditas yang punya acuan Kementan, makin ringan kerja agronom.
+> **Konfirmasi:**
 
 ## Terkait
 [[M02 Manajemen Lahan]] · [[M06 Pupuk & Nutrisi (Rekomendasi Fosfat)]] · [[M11 Pembukuan Tani]]

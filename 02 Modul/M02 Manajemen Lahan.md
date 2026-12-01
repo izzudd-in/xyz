@@ -20,38 +20,53 @@ Petani mencatat petak yang dimiliki atau digarap. Petak menjadi dasar verifikasi
 ## Usulan isi fase 1
 | Fitur                        | Platform    | Catatan                                                                                                  |
 | ---------------------------- | ----------- | -------------------------------------------------------------------------------------------------------- |
-| Tambah/ubah petak            | App petani  | Nama, desa, perkiraan luas, status lahan, jenis lahan (sawah/tegal), pin lokasi kasar (opsional)         |
+| Tambah/ubah petak            | App petani  | Nama, desa, perkiraan luas, status lahan (**milik / sewa**), jenis lahan (sawah/tegal), pin lokasi kasar (opsional). Tanpa foto dokumen (Q-M02-2) |
+| Peta petak                   | App + web   | OpenStreetMap + lapisan citra satelit. Petak tampil sebagai poligon beserta luasnya (Q-M02-4)            |
 | Status petak                 | App + web   | Draf → Menunggu verifikasi → Terverifikasi / Perlu perbaikan / Eskalasi                                  |
 | Batas petak (GPS)            | App petugas | Direkam saat verifikasi, luas dihitung otomatis. Lihat [[M22 Manajemen Jaringan (Petugas & Verifikasi)]] |
 | Tanaman aktif per petak      | App petani  | Dari [[M03 Musim Tanam]] versi ringan                                                                    |
 | Daftar & peta semua petak    | Web admin   | Filter per desa dan status                                                                               |
 | Deteksi batas tumpang tindih | Server      | Usulan: beri tanda kalau batas dua petak saling menimpa                                                  |
 
+### Aturan klaim petak (usulan dari Q-M02-3, sementara)
+| Kasus | Perlakuan |
+|---|---|
+| Satu akun **pemilik** + satu akun **penyewa** pada petak yang sama | Bukan konflik. Keduanya tercatat dengan perannya. Rekomendasi pupuk dan pembelian mengikuti **penggarap aktif**: penyewa kalau disewakan, pemilik kalau digarap sendiri |
+| Dua akun sama-sama mengaku pemilik, atau dua penyewa aktif | Konflik. Petugas memutuskan saat verifikasi. Kalau ragu, masuk eskalasi (Q-M22-3) |
+| Batas GPS dua petak saling menimpa | Server memberi tanda, lalu petak masuk antrean petugas |
+
 ## Ditunda
-Sketsa batas oleh petani sendiri, NDVI ([[M09 Pantauan Satelit]]), perjalanan tanam, catatan gangguan.
+Sketsa batas oleh petani sendiri, NDVI ([[M09 Pantauan Satelit]]), perjalanan tanam, catatan gangguan, foto bukti kepemilikan/sewa, status *bagi hasil*.
 
 ## Celah yang belum dikonsep owner
-- **Bukti kepemilikan/sewa.** Prototipe hanya memeriksa "petak ditemukan di lapangan" dan GPS, tanpa dokumen. Kalau nanti data lahan dipakai untuk kredit atau asuransi ([[M13 Pembiayaan Bank]], [[M15 Asuransi Pertanian]]), lembaganya biasanya meminta bukti.
-- **Pemilik vs penggarap.** Banyak petak digarap orang lain (sewa, bagi hasil). Satu petak bisa diklaim dua akun. Siapa yang berhak mencatatnya?
-- **Peta dasar** untuk petugas perlu citra satelit supaya pematang terlihat. Ada yang berbayar, ada yang gratis.
+- **Bukti kepemilikan/sewa.** Prototipe hanya memeriksa "petak ditemukan di lapangan" dan GPS, tanpa dokumen. Kalau nanti data lahan dipakai untuk kredit atau asuransi ([[M13 Pembiayaan Bank]], [[M15 Asuransi Pertanian]]), lembaganya biasanya meminta bukti. → *Sementara: tanpa dokumen di fase 1 (Q-M02-2).*
+- **Pemilik vs penggarap.** Banyak petak digarap orang lain (sewa, bagi hasil). Satu petak bisa diklaim dua akun. → *Lihat aturan klaim di atas.*
+- **Peta dasar** untuk petugas perlu citra satelit supaya pematang terlihat. OpenStreetMap sendiri hanya berisi jalan dan batas wilayah, tidak ada batas petak sawah. Jadi tetap perlu lapisan citra satelit (ada sumber gratis/berkuota, syarat lisensinya cek ulang). Batas petak tidak tersedia di peta mana pun: digambar dari rekaman GPS petugas, disimpan sebagai poligon, dan luasnya dihitung server.
 - **Akurasi GPS HP** sekitar 5–10 meter. Untuk petak 0,25 ha (±50×50 m) selisih luasnya terasa. Luas dari GPS sebaiknya diberi label "perkiraan".
 
 ## Pertanyaan
-> [!question] Q-M02-1 · untuk: owner
+> [!todo] Q-M02-1 · konfirmasi: owner
 > Status lahan apa saja yang dicatat? Usulan: **milik, sewa, bagi hasil, lainnya**.
-> **Jawab:**
+> **Jawab PM:** milik pribadi dan sewa saja untuk sementara
+> **Analisis:** Fase 1: *milik* dan *sewa*. Petani bagi hasil sementara dicatat sebagai *sewa*. Status lain bisa ditambah tanpa membongkar data.
+> **Konfirmasi:**
 
-> [!question] Q-M02-2 · untuk: owner
+> [!todo] Q-M02-2 · konfirmasi: owner
 > Perlu **foto bukti** (SPPT PBB, sertifikat, letter C, surat sewa)? Rekomendasi: opsional di fase 1, disimpan privat, hanya dilihat petugas dan admin.
-> **Jawab:**
+> **Jawab PM:** untuk fase 1 tidak perlu dulu saja dan juga data tersebut adalah data pribadi dan lumayan rahasia, jadi skip dulu saja
+> **Analisis:** Setuju, ini juga mengurangi risiko data pribadi. Verifikasi petak cukup dari kunjungan petugas dan rekaman GPS. Perlu diingat untuk fitur kredit/asuransi nanti.
+> **Konfirmasi:**
 
-> [!question] Q-M02-3 · untuk: owner
+> [!todo] Q-M02-3 · konfirmasi: owner
 > Kalau **dua orang mengklaim petak yang sama**, siapa yang memutuskan?
-> **Jawab:**
+> **Jawab PM:** dari petugas lapangannya nantinya yang akan menentukan lahan ini milik siapa yang pasti, dan juga didukung dengan status kepemilikannya, misal ada owner lahan mengklaim petak tersebut, dan penyewa juga mengklaim petak lahan tersebut ini juga nanti bisa kelihatan
+> **Analisis:** Dijabarkan di *Aturan klaim petak*. Poin penting: pemilik + penyewa pada satu petak **bukan konflik**, karena perannya berbeda. Konflik hanya kalau dua akun mengaku peran yang sama. Kalau petugas ragu, siapa yang memutuskan masih menunggu Q-M22-3.
+> **Konfirmasi:**
 
-> [!question] Q-M02-4 · untuk: Anda
+> [!success] Q-M02-4 · untuk: Anda
 > Peta pakai apa? Google Maps (rapi, berbayar setelah kuota gratis) atau OpenStreetMap + citra satelit gratis. Pilihan ini memengaruhi biaya bulanan.
-> **Jawab:**
+> **Jawab:** pakai yang openstreetmap saja yang gratis dulu, tapi pastikan menampilkan gland measurenya gitu, atau petak2nya 
+> **Hasil:** OpenStreetMap + lapisan citra satelit. Petak tampil sebagai poligon dengan luasnya. Catatan: batas petak tidak ada di OSM, jadi selalu berasal dari rekaman GPS petugas (lihat Celah). Sumber citra satelit dipilih di minggu 0 (lisensi cek ulang).
 
 ## Terkait
 [[M01 Identitas & Akun Petani]] · [[M03 Musim Tanam]] · [[M22 Manajemen Jaringan (Petugas & Verifikasi)]]

@@ -4,8 +4,17 @@ Keputusan yang sudah fix. Terbaru di atas. Pertanyaan yang sudah dijawab dicatat
 
 | Tanggal | Keputusan | Sumber |
 |---|---|---|
+| 2026-12-01 | Q-BY-1: Tim inti **2 orang** (PM + 1 developer), kode dikerjakan sendiri. Spesialis dicari sesuai kebutuhan. | PM |
+| 2026-12-01 | Q-BY-4: Harga **tetap (borongan)** untuk scope fase 1 yang dikunci. Perubahan atau penambahan fitur dikenai biaya tambahan. | PM |
+| 2026-12-01 | Q-BY-5 (sebagian): Garansi perbaikan bug **gratis 1 bulan** setelah rilis, pengembangan lanjutan berbayar. Termin 30/40/30 menunggu owner. | PM |
+| 2026-12-01 | Q-CL-4: Asumsi "Claude Code penulis kode" dibahas terbuka di rapat. | PM |
+| 2026-11-30 | Jawaban di vault ditulis **PM, bukan owner**. Jawaban PM untuk pertanyaan `untuk: owner` berstatus sementara (callout `[!todo]`) sampai owner mengonfirmasi. Daftar yang dibawa ke rapat: [[Agenda Rapat Senin]]. | PM |
+| 2026-11-30 | Prototipe HTML owner **bukan acuan produksi**, hanya acuan konsep dan alur. App, web, dan server dibangun baru. Kode dan tampilan HTML tidak dipakai. | PM |
+| 2026-11-30 | Q-M01-4: Masuk dengan **nomor HP + OTP**, tanpa email. Biaya OTP ditanggung owner. Kanal: WhatsApp utama, SMS cadangan (penyedia dipilih di minggu 0). | PM |
+| 2026-11-30 | Q-M02-4: Peta memakai **OpenStreetMap** (gratis) ditambah lapisan citra satelit. Batas petak disimpan sebagai poligon, luasnya dihitung otomatis dan tampil di peta. | PM |
+| 2026-11-30 | Q-PL-1: Web admin memakai **Next.js**. Framework app (Q-PL-2) dan server (Q-PL-3) masih dibahas. | PM |
 | 2026-11-28 | Dokumentasi rancangan memakai vault Obsidian ini: folder per bagian, 1 catatan per modul, pertanyaan dijawab langsung di file. | Diskusi PM |
 | 2026-11-28 | Prioritas fase 1 (±2 bulan): **e-commerce, pendaftaran akun, kepemilikan lahan, verifikasi lahan, AI kebutuhan pupuk fosfat** sesuai lahan, tanaman, dan indikator lain. | PM |
 | 2026-11-28 | Modul agronom/peneliti, koperasi, dan sejenisnya **di luar scope fase 1**. Mungkin dikerjakan di fase berikutnya (belum pasti). | PM |
 | 2026-11-28 | Jadwal: bulan 1 membangun prototipe aplikasi & web, bulan 2 revisi dari QA dan uji pengguna. | Owner (via PM) |
-| sebelum 2026-11-28 | Teknologi: Flutter (Android + web) dan Supabase. | [[RANCANGAN_PrimePhos_Tani]] §6 |
+| sebelum 2026-11-28 | Teknologi: Flutter (Android + web) dan Supabase. *Web diganti Next.js (2026-11-30). App dan server sedang ditinjau ulang (Q-PL-2, Q-PL-3).* | [[RANCANGAN_PrimePhos_Tani]] §6 |

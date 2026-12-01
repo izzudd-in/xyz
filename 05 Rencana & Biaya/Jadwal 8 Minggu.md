@@ -1,6 +1,6 @@
 # Jadwal 8 Minggu
 
-> [!note] Asumsi: kesepakatan tercapai Senin 30 Nov, persiapan di minggu 0, pengerjaan mulai **Senin 7 Desember 2026** (Q-JD-1). Pembangunan di minggu 4 memakai dua jalur paralel (toko dan AI), jadi jadwal ini **butuh minimal 2 developer**. Lihat kapasitas di [[Estimasi & Harga]].
+> [!note] Asumsi: kesepakatan tercapai di rapat Selasa 1 Des, persiapan di minggu 0, pengerjaan mulai **Senin 7 Desember 2026** (Q-JD-1). Pembangunan di minggu 4 memakai dua jalur paralel (toko dan AI), jadi jadwal ini **butuh minimal 2 developer** penuh waktu (tim 2 orang sambil kuliah, lihat Q-BY-6). Lihat kapasitas di [[Estimasi & Harga]].
 
 ```mermaid
 gantt
@@ -10,8 +10,8 @@ gantt
   excludes weekends, 2026-12-25, 2027-01-01
 
   section Persiapan
-  Rapat & kesepakatan scope          :milestone, m0, 2026-11-30, 0d
-  Akun-akun, Play Console, OTP       :p1, 2026-12-01, 4d
+  Rapat & kesepakatan scope          :milestone, m0, 2026-12-01, 0d
+  Akun-akun, Play Console, OTP       :p1, 2026-12-02, 3d
 
   section Bulan 1 · Bangun
   Fondasi teknis + kerangka admin    :b1, 2026-12-07, 5d

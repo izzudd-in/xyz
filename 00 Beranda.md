@@ -1,7 +1,8 @@
 # PrimePhos Tani — Rancangan Fase 1
 
 > [!abstract] Ruang kerja perencanaan fase 1 (±2 bulan) untuk penawaran ke owner (PT Madura Guano Industri).
-> Rapat berikutnya dengan owner: **Senin, 30 November 2026** → [[Agenda Rapat Senin]]
+> Rapat berikutnya dengan owner: **Selasa, 1 Desember 2026 (malam)** → [[Agenda Rapat Senin]]
+> Pertanyaan yang belum terjawab, dalam satu halaman: [[00 Pertanyaan Terbuka]]
 
 ## Ringkasan
 - Owner merancang **25 modul (M01–M25)** dan **8 peran pengguna** ([[RANCANGAN_PrimePhos_Tani|dokumen owner]], [prototipe HTML](<file:///D:/xyz/01 Sumber Owner/edisi 2 PrimePhos_Tani_Prototype.html>)).
@@ -12,9 +13,9 @@
 ## Pembagian layanan (usulan)
 | Layanan | Platform | Pengguna |
 |---|---|---|
-| App Android **PrimePhos Tani** | Flutter Android | Petani, ditambah mode petugas/kader (muncul sesuai peran akun) |
-| **Web Admin** | Flutter Web atau Next.js (Q-PL-1) | Admin operasional MGI, agronom, manajemen, (kios mitra) |
-| **Server** | Supabase | — |
+| App Android **PrimePhos Tani** | Flutter atau React Native (Q-PL-2) | Petani, ditambah mode petugas/kader (muncul sesuai peran akun) |
+| **Web Admin** | Next.js (Q-PL-1 ✅) | Admin operasional MGI, agronom, manajemen, (kios mitra) |
+| **Server** | Supabase atau server sendiri (Q-PL-3) | — |
 
 Detail: [[Pembagian Platform]] · gambar: [[Peta Platform.canvas|Peta Platform]] · alur: [[Alur Utama Fase 1]]
 
@@ -31,14 +32,14 @@ Kolom diambil dari properti tiap catatan di `02 Modul`. Ubah properti di catatan
 5. [[Draf Penawaran Fase 1]]
 
 ## Pertanyaan yang belum dijawab
-Jawab langsung di file masing-masing, pada baris **Jawab:**. Setelah diproses, pertanyaan berubah menjadi ✅ dan hilang dari daftar ini.
+Jawab langsung di file masing-masing, pada baris **Jawab:**. Jawaban PM yang masih perlu dikonfirmasi owner menjadi `[!todo]`. Setelah dikonfirmasi, pertanyaan berubah menjadi ✅ dan hilang dari daftar ini. Daftar yang sudah dikelompokkan untuk rapat ada di [[Agenda Rapat Senin]].
 
 ### Untuk Anda (PM / developer)
 ```query
-/\[!question\].*untuk: Anda/ -file:CLAUDE
+/\[!(question|todo)\].*(untuk|konfirmasi): Anda/ -file:CLAUDE
 ```
 
 ### Untuk dibawa ke owner
 ```query
-/\[!question\].*untuk: owner/ -file:CLAUDE
+/\[!(question|todo)\].*(untuk|konfirmasi): owner/ -file:CLAUDE
 ```

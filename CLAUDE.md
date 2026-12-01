@@ -5,11 +5,12 @@ Pemilik vault berperan sebagai PM sekaligus analis sistem. Semua isi berbahasa I
 
 ## Mulai sesi
 1. Baca `00 Log Keputusan.md` (keputusan yang sudah fix).
-2. Cari pertanyaan yang sudah dijawab tapi belum diproses: callout `[!question]` yang baris `**Jawab:**`-nya sudah berisi.
+2. Cari pertanyaan yang sudah dijawab tapi belum diproses: callout `[!question]` yang baris `**Jawab:**`-nya sudah berisi, dan callout `[!todo]` yang baris `**Konfirmasi:**`-nya sudah berisi.
 
 ## Struktur
 - `00 Beranda.md` — pintu masuk & peta isi.
 - `00 Log Keputusan.md` — keputusan bertanggal.
+- `00 Pertanyaan Terbuka.md` — daftar manual semua pertanyaan yang belum dijawab atau dikonfirmasi (dibaca juga lewat GitHub). **Perbarui setiap kali memproses jawaban.**
 - `Peta Modul.base` — tabel otomatis dari properti catatan di `02 Modul`.
 - `01 Sumber Owner/` — prototipe HTML & dokumen rancangan asli owner. **Jangan diubah.**
 - `02 Modul/` — satu catatan per modul. `M01–M25` dari owner, `U01…` usulan baru.
@@ -33,8 +34,19 @@ Pemilik vault berperan sebagai PM sekaligus analis sistem. Semua isi berbahasa I
 ```
 - `untuk: owner` = dibawa ke rapat dengan owner. `untuk: Anda` = dijawab PM sendiri.
 - Memproses jawaban: catat di `00 Log Keputusan.md` (tanggal + Q-id), perbarui isi catatan, ganti callout menjadi `[!success]`, perbarui `status`.
+- **Jawaban sementara.** Kalau PM menjawab pertanyaan `untuk: owner` (atau jawaban PM masih perlu diputuskan), callout menjadi:
+  ```
+  > [!todo] Q-<kode>-<n> · konfirmasi: owner
+  > Pertanyaan asli.
+  > **Jawab PM:** jawaban PM apa adanya
+  > **Analisis:** tanggapan Claude, singkat
+  > **Konfirmasi:**
+  ```
+  Baris `**Konfirmasi:**` diisi setelah rapat. Baru setelah itu callout menjadi `[!success]` dan dicatat di log.
 
 ## Aturan isi
+- Yang menjawab pertanyaan di vault adalah **PM, bukan owner**. Jawaban PM atas pertanyaan `untuk: owner` belum fix sampai dikonfirmasi owner.
+- Prototipe HTML owner hanya acuan konsep dan alur, **bukan acuan produksi**. Semua layanan dibangun baru, dan rancangan boleh berbeda dari prototipe.
 - Rate dan harga hanya diisi dari jawaban PM, jangan dikarang.
 - Harga layanan pihak ketiga diberi tanda "cek ulang" sampai diverifikasi.
 - Tulis singkat. Tabel lebih baik daripada paragraf panjang.
