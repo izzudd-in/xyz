@@ -3,7 +3,7 @@ fase: Fase 1
 prioritas: pendukung
 platform: [server, app-petani, web-admin]
 status: perlu-jawab
-estimasi_hari: 5
+estimasi_hari: 10
 tahap_owner: tidak disebut
 ---
 # U02 Fondasi Teknis & Rilis (usulan baru)
@@ -12,14 +12,17 @@ Pekerjaan yang tidak terlihat sebagai fitur, tapi wajib ada supaya aplikasi aman
 
 | Pekerjaan | Catatan |
 |---|---|
-| Proyek app, web admin (Next.js), struktur kode, CI | Framework app: Q-PL-2 di [[Pembagian Platform]] |
-| Server **staging** dan **produksi** | Staging untuk uji & UAT, produksi untuk petani sungguhan. Supabase atau server sendiri: Q-PL-3 |
+| Proyek app (React Native/Expo), web admin (Next.js), backend, kode bersama, CI | Q-PL-2 ✅ di [[Pembagian Platform]] |
+| Server **staging** dan **produksi** di VPS | Satu VPS di Indonesia, staging dan produksi dipisah (Q-PL-3 ✅). Penyiapan server, HTTPS, firewall, deploy otomatis |
+| Login nomor HP + OTP | Dibangun di backend, dikirim lewat penyedia WhatsApp/SMS, dengan batas percobaan |
 | Skema database (PostgreSQL + PostGIS untuk poligon petak) + aturan akses + tes otomatis "petani A tidak bisa membaca data petani B" | Sesuai dok. owner §8 |
-| Penyimpanan foto privat | Bucket privat, tautan berumur pendek |
+| Penyimpanan foto privat | Folder privat di VPS. Foto hanya bisa dibuka lewat tautan berumur pendek |
 | Pencatatan error & pemantauan | Supaya bug di HP petani terlihat |
-| Cadangan data (backup) | |
+| Cadangan data (backup) | Harian otomatis ke penyimpanan di luar VPS, disimpan 30 hari, uji pulihkan sebelum rilis |
 | Rilis Google Play (uji internal → uji tertutup → produksi) | Lihat celah soal akun Play Console |
 | Rilis web admin + domain | |
+
+Estimasi naik dari ±5 menjadi ±10 hari karena server dikelola sendiri (Q-PL-3): login OTP, foto, backup, dan keamanan server tidak lagi disediakan Supabase.
 
 ## Celah yang belum dikonsep owner
 - **Akun-akun atas nama siapa?** Server, Google Play Console, domain, payment gateway, dan penyedia OTP sebaiknya atas nama PT MGI, bukan developer. Kalau dibuat atas nama developer, serah terima nanti jadi repot. → *Sementara: dibuat developer atas nama MGI (Q-U02-1).*

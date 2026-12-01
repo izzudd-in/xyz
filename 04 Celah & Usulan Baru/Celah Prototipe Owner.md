@@ -5,14 +5,14 @@ Hal-hal yang belum disiapkan di prototipe dan dokumen owner. Celah yang khusus s
 ## 1. Penghambat: harus ada sebelum atau selama pengerjaan
 | Celah | Dampak kalau tidak ada | Siapa | Paling lambat |
 |---|---|---|---|
-| Kadar P₂O₅ resmi PrimePhos | Kalkulator pupuk tidak bisa menghitung jumlah karung | Owner (lab) | Minggu 3 |
-| Tabel acuan dosis per tanaman | Rekomendasi tidak bisa dibuat | Agronom owner | Minggu 3 |
-| Materi pengetahuan untuk AI | AI tidak punya sumber, jadi tidak boleh menjawab | Agronom owner | Minggu 3 |
-| Kebijakan Privasi & Syarat Layanan | Tidak bisa rilis di Play Store | Owner (legal) | Minggu 6 |
-| Akun Google Play Console organisasi | Rilis bisa tertunda | Owner | Minggu 1 |
-| Akun layanan atas nama PT MGI | Serah terima repot | Owner + Anda | Minggu 1 |
-| Penyedia OTP (WhatsApp/SMS) | Petani tidak bisa masuk | Owner + Anda | Minggu 1 |
-| Petugas/kader uji coba & HP-nya | Verifikasi tidak bisa diuji di lapangan | Owner | Minggu 5 |
+| Kadar P₂O₅ resmi PrimePhos | Kalkulator pupuk tidak bisa menghitung jumlah karung | Owner (lab) | 8 Jan 2027 |
+| Tabel acuan dosis per tanaman | Rekomendasi tidak bisa dibuat | Agronom owner | 8 Jan 2027 |
+| Data uji coba PrimePhos yang sudah ada (Q-M06-7) | Tabel dosis tanpa bukti lapangan, tidak ada contoh hasil untuk petani | Owner | 18 Des 2026 |
+| Persetujuan Kebijakan Privasi & Syarat Layanan | Tidak bisa rilis di Google Play | Owner (direksi) | 5 Feb 2027 |
+| Dokumen badan usaha untuk akun Google Play organisasi | Rilis bisa tertunda | Owner | 8 Des 2026 |
+| Akun layanan atas nama PT MGI | Serah terima repot | Owner + Anda | 8 Des 2026 |
+| Penyedia OTP (WhatsApp/SMS) | Petani tidak bisa masuk | Anda | 18 Des 2026 |
+| Petugas/kader uji coba & HP-nya | Verifikasi tidak bisa diuji di lapangan | Owner | 29 Jan 2027 |
 
 ## 2. Peran yang belum ada
 - **Admin operasional MGI.** Lihat [[U01 Web Admin & Back-office]].
@@ -27,7 +27,7 @@ Hal-hal yang belum disiapkan di prototipe dan dokumen owner. Celah yang khusus s
 ## 4. Asumsi dokumen owner yang perlu diluruskan
 - **Bagian 12 dokumen owner menulis "Penulis kode: Claude Code, pengawas: satu programmer paruh waktu."** Owner membayangkan kodenya ditulis AI dan cukup diawasi satu orang paruh waktu. Ini perlu dibahas terbuka karena memengaruhi harga yang dianggap wajar. Pekerjaan yang tetap butuh manusia: analisis, keputusan desain, pemeriksaan keamanan & RLS, uji di HP dan di lapangan, rilis, dan tanggung jawab kalau ada masalah.
 - **Pembagian tahap owner (§11) berbeda dengan prioritas fase 1.** Toko input ada di Tahap 3, AI dan aplikasi petugas di Tahap 2, sedangkan Usaha tani (pembukuan) ada di Tahap 1 tapi di sini ditunda. Perlu disepakati ulang. Lihat kolom "Tahap di dok. owner" di [[00 Beranda]].
-- **Waktu:** bulan 1 terpotong Natal & Tahun Baru. Rekomendasi pupuk dasar paling berguna menjelang tanam. Kalau rilis uji coba sekitar awal Februari, kesempatan memakai rekomendasi pupuk dasar berikutnya kemungkinan baru di musim tanam kedua (perlu dikonfirmasi owner kapan petani Kemlagi mulai tanam).
+- **Waktu:** rilis uji coba kini **22 Feb 2027** (Q-BY-6). Rekomendasi pupuk dasar paling berguna menjelang olah tanah. Kalau olah tanah musim berikutnya di Kemlagi jatuh sekitar Maret, rekomendasi masih sempat dipakai. Perlu dikonfirmasi owner (Q-CL-3).
 
 ## Pertanyaan
 > [!todo] Q-CL-1 · konfirmasi: owner
@@ -45,7 +45,7 @@ Hal-hal yang belum disiapkan di prototipe dan dokumen owner. Celah yang khusus s
 > [!todo] Q-CL-3 · konfirmasi: owner
 > Kapan petani Kemlagi biasanya mulai **olah tanah dan tanam** di musim berikutnya? Ini menentukan kapan rekomendasi pupuk dasar benar-benar dipakai.
 > **Jawab PM:** oke akan saya konfirmasi lagi nanti ke owner, soalnya belum tau tanggal pastinya
-> **Analisis:** Masih terbuka. Jawabannya menentukan apakah rekomendasi pupuk dasar sempat dipakai setelah rilis uji coba (rencana 2 Feb 2027). Kalau olah tanah berikutnya jatuh sebelum Februari, uji rekomendasi di lapangan baru terjadi di musim sesudahnya.
+> **Analisis:** Masih terbuka. Jawabannya menentukan apakah rekomendasi pupuk dasar sempat dipakai setelah rilis uji coba (rencana 22 Feb 2027). Kalau olah tanah berikutnya jatuh sebelum akhir Februari, uji rekomendasi di lapangan baru terjadi di musim sesudahnya.
 > **Konfirmasi:**
 
 > [!success] Q-CL-4 · untuk: Anda

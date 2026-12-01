@@ -1,6 +1,6 @@
 # Alur Utama Fase 1
 
-Perjalanan pengguna yang harus bisa didemokan di akhir bulan 1.
+Perjalanan pengguna yang harus bisa didemokan pada 25 Jan 2027.
 
 ```mermaid
 flowchart TD
@@ -13,21 +13,20 @@ flowchart TD
   V2 --> V3{Hasil}
   V3 -- Sesuai --> V4[Petak Terverifikasi,<br/>luas terukur]
   V3 -- Ragu --> V5[Eskalasi ke admin]
-  V2 -. opsional .-> S[Petugas isi hasil uji tanah]
-  E --> R[Rekomendasi fosfat:<br/>kg P2O5 dan jumlah karung PrimePhos]
-  S --> R
+  W[Data tanah per wilayah<br/>+ data uji coba PrimePhos] --> R
+  E --> R[Rekomendasi PrimePhos:<br/>kg P2O5, kg & jumlah karung]
   V4 --> R
   R --> K[Masukkan ke keranjang]
-  K --> O[Checkout: ambil di kios,<br/>bayar di kios atau online]
-  O --> O2[Admin atau kios memproses pesanan:<br/>Siap diambil, lalu Selesai]
-  R --> AI[Tanya AI: kenapa, kapan,<br/>cara pemupukan + sumber]
-  AI -- belum pasti --> AG[Rujukan ke agronom di web admin]
-  AG --> AI2[Jawaban agronom dikirim ke petani]
+  K --> O[Checkout: ambil di titik ambil MGI<br/>atau diantar · bayar online atau tunai]
+  O --> O2[Admin MGI memproses pesanan:<br/>Disiapkan → Siap diambil/Dikirim → Selesai]
+  R --> L[Tercatat sebagai data latih<br/>untuk AI milik MGI nanti]
+  L --> AG[Agronom meninjau contoh<br/>rekomendasi di web admin]
 ```
 
 ## Catatan
-- Di diagram ini petani **tidak harus menunggu verifikasi** untuk melihat rekomendasi dan memesan (usulan, lihat Q-M22-2 di [[M22 Manajemen Jaringan (Petugas & Verifikasi)]]). Kalau owner memilih verifikasi wajib, rekomendasi dan toko baru terbuka setelah petak terverifikasi.
+- Petani **tidak harus menunggu verifikasi** untuk melihat rekomendasi dan memesan (Q-M22-2).
 - Tanpa hasil uji tanah, rekomendasi tetap muncul dengan label **perkiraan** (Q-M06-5).
+- Chat AI tidak ada di fase 1 (Q-M04-6). "AI" fase 1 adalah rekomendasi dosis.
 
 ## Siapa memakai apa
 | Langkah | App petani | App petugas | Web admin |
@@ -35,7 +34,7 @@ flowchart TD
 | Daftar & masuk | ✔ | ✔ (daftar dibantu) | kelola pengguna |
 | Petak & tanaman | ✔ | lihat di wilayahnya | lihat semua |
 | Verifikasi | lihat status | ✔ | putuskan eskalasi |
-| Uji tanah | lihat, unggah foto | isi hasil | isi / koreksi |
-| Rekomendasi fosfat | ✔ | — | kelola tabel dosis |
-| Toko & pesanan | ✔ | — | kelola produk & pesanan |
-| AI & rujukan | ✔ | — | jawab rujukan, kelola materi |
+| Data tanah | lihat (perkiraan wilayah / hasil uji) | isi hasil uji petak (opsional) | kelola data per wilayah |
+| Rekomendasi PrimePhos | ✔ | — | kelola tabel dosis, tinjauan agronom |
+| Toko & pesanan | ✔ | — | kelola produk, ongkir & pesanan |
+| Bantuan | tombol WhatsApp CS | — | — |

@@ -3,7 +3,7 @@ fase: Fase 1
 prioritas: inti
 platform: [app-petani, web-admin, server]
 status: perlu-jawab
-estimasi_hari: 7
+estimasi_hari: 2
 tahap_owner: "2"
 ---
 # M04 Asisten AI (AI Tani)
@@ -16,7 +16,7 @@ Harapan owner (disampaikan PM, Q-M04-3): petani tahu **berapa PrimePhos yang dib
 - Contoh pertanyaan siap klik.
 - AI memberi tebakan "belum pasti" pada catatan gangguan, lalu agronom memastikan (bagian dari [[M05 Hama & Penyakit]]).
 
-## Konsep AI yang diusulkan (analisis 30 Nov, menunggu Q-M04-6)
+## Konsep AI fase 1 (disetujui PM 1 Des, menunggu konfirmasi owner Q-M04-6)
 Yang dibutuhkan owner adalah **angka dosis**, bukan percakapan. Angka dosis adalah hasil perhitungan dari data. Model bahasa (LLM) justru lemah di sini: angkanya bisa berubah-ubah dan sulit dipertanggungjawabkan.
 
 | Pendekatan | Fase 1? | Yang dibutuhkan | Catatan |
@@ -28,23 +28,26 @@ Yang dibutuhkan owner adalah **angka dosis**, bukan percakapan. Angka dosis adal
 
 Ide "AI dilatih untuk Mojokerto dulu" (Q-M06-5) tetap tercapai: di fase 1 tabelnya hanya berisi Kab. Mojokerto, dan wilayah lain mendapat pesan *belum tersedia di wilayah Anda*.
 
+### Data uji coba yang sudah ada (Q-M04-6)
+Menurut PM, sudah ada **1 daerah yang memakai PrimePhos dalam uji coba**. Datanya dipakai untuk dua hal: dasar tabel dosis yang sudah teruji di lapangan, dan contoh hasil nyata yang ditampilkan ke petani. Rincian data yang diminta: Q-M06-7 di [[M06 Pupuk & Nutrisi (Rekomendasi Fosfat)]].
+
 ### Peran agronom dalam konsep ini
 | Kapan | Tugas |
 |---|---|
-| Sebelum 24 Des 2026 | Menyusun dan menyetujui tabel dosis tiap komoditas. Bisa berangkat dari acuan Kementan per kecamatan (lihat Q-M06-2) |
+| Sebelum 8 Jan 2027 | Menyusun dan menyetujui tabel dosis tiap komoditas, berangkat dari data uji coba (Q-M06-7) dan acuan Kementan per kecamatan (Q-M06-2) |
 | Selama uji coba, misalnya mingguan | Meninjau contoh rekomendasi di web admin: *sesuai* / *perlu koreksi* + alasan |
 | Fase berikutnya | Koreksi tersebut menjadi bahan revisi tabel dan data latih model |
 
 Di fase 1 **tidak ada janji waktu respons ke petani**, karena tidak ada chat yang dirujuk ke agronom. Ini menjawab kebingungan di Q-M04-1: masukan agronom dipakai untuk memperbaiki tabel dan melatih model, bukan untuk membalas chat.
 
-## Usulan isi fase 1 (kalau Q-M04-6 disetujui)
+## Isi fase 1
 | Fitur | Platform | Catatan |
 |---|---|---|
 | Layar "Hitung kebutuhan PrimePhos" | App | Diisi otomatis dari data petak. Hasil dan penjelasannya dari template teks, bukan LLM. Layarnya bagian dari [[M06 Pupuk & Nutrisi (Rekomendasi Fosfat)]] |
 | Pencatatan data latih | Server | Setiap rekomendasi disimpan: masukan, versi tabel, hasil, dan apakah jadi dibeli. Nanti ditambah hasil panen (Q-M07-3) |
 | Tinjauan agronom | Web admin | Daftar rekomendasi + tombol *sesuai* / *perlu koreksi* |
 
-Perkiraan dampak kalau Q-M04-6 disetujui: estimasi M04 turun dari ±7 hari menjadi ±2 hari, dan tidak ada biaya LLM bulanan di fase 1. Properti `estimasi_hari` belum diubah sampai Q-M04-6 dijawab.
+Estimasi M04 turun dari ±7 menjadi **±2 hari** (pencatatan data latih + layar tinjauan agronom), dan tidak ada biaya LLM bulanan di fase 1. Kalau owner menolak Q-M04-6, estimasinya kembali ±7 hari dan ada biaya LLM bulanan.
 
 ## Ditunda
 - **Chat teks dengan LLM** (rancangan sebelumnya: basis pengetahuan disetujui agronom, rujukan ke agronom, kuota harian). Materi untuk menjawab belum ada (Q-M04-2), jadi chat belum punya sumber. Kalau nanti dibuat, cukup memakai LLM yang sudah ada lewat API, dibatasi materi agronom, dengan angka dosis tetap dari M06.
@@ -59,10 +62,12 @@ Perkiraan dampak kalau Q-M04-6 disetujui: estimasi M04 turun dari ±7 hari menja
 - **Ekspektasi "AI".** Owner mungkin membayangkan chatbot. Perlu disepakati bahwa "AI" di fase 1 berupa rekomendasi pintar dari data (Q-M04-6).
 
 ## Pertanyaan
-> [!question] Q-M04-6 · untuk: owner
+> [!todo] Q-M04-6 · konfirmasi: owner
 > Setuju "AI" di fase 1 berupa **rekomendasi dosis PrimePhos** dari data petak dan wilayah (tanpa chat), sementara chat AI dan model AI milik MGI menyusul setelah data dan materi terkumpul?
 > Rekomendasi: **ya**. Lebih cepat dibangun, angkanya bisa dipertanggungjawabkan, tidak ada biaya AI bulanan, dan sejak hari pertama aplikasi sudah mengumpulkan data untuk melatih AI sendiri.
-> **Jawab:**
+> **Jawab PM:** iya benar, jadi fase saat ini hanya untuk rekomendasi dosis yang sudah diuji berdasarkan data petak yang sudah ada, karena sudah ada 1 daerah yang sudah diuji coba menggunakan produk ini yang nantinya akan digunakan juga sebagai contoh hasil implementasi langsungnya, dan terkait chat ai itu akan dikerjakan di fase selanjutnya bukan sekarang dengan data pendukung yang sudah ada
+> **Analisis:** Sejalan dengan rekomendasi. Konsep AI fase 1 dikunci di sisi tim: rekomendasi dosis tanpa chat (M04 ±2 hari, tanpa biaya LLM). Info baru yang penting: sudah ada **1 daerah uji coba PrimePhos**. Datanya bisa menjadi dasar tabel dosis dan bukti hasil untuk petani, jadi perlu diminta lengkap (Q-M06-7). Uji coba biasanya hanya mencakup sedikit komoditas dan lokasi, jadi komoditas lain tetap butuh tabel dari agronom atau acuan Kementan.
+> **Konfirmasi:**
 
 > [!todo] Q-M04-1 · konfirmasi: owner
 > Siapa **agronom** yang menyiapkan dan menyetujui materi, sekaligus menjawab rujukan? Berapa lama waktu respons yang dijanjikan ke petani (misalnya 1×24 jam)?
@@ -82,11 +87,11 @@ Perkiraan dampak kalau Q-M04-6 disetujui: estimasi M04 turun dari ±7 hari menja
 > **Analisis:** Sejalan. Jawaban ini menegaskan bahwa inti fase 1 adalah **angka dosis PrimePhos**, sehingga konsepnya diarahkan ke mesin rekomendasi (lihat Q-M04-6).
 > **Konfirmasi:**
 
-> [!todo] Q-M04-4 · konfirmasi: Anda
+> [!success] Q-M04-4 · untuk: Anda
 > Penyedia AI (LLM) mana yang dipakai? Biayanya dihitung per pertanyaan, jadi perlu perkiraan jumlah petani dan pertanyaan per hari (Q-BY-2).
 > **Jawab PM:** nah terkait ini seperti yang saya katakan diawal itu, rencana mau membuat llm nya langsung dengan mencari data pendukung yang lengkap lalu merancang modelnya sendiri, jadi ngga pake model yang sudah ada, ini gimana ya kira2, apakah bisa dirancang sendiri
 > **Analisis:** **Bisa dirancang sendiri, tapi bentuknya bukan LLM.** Lihat tabel *Konsep AI*. Membangun LLM sendiri tidak sebanding biayanya dan tetap tidak menjawab soal dosis. Yang realistis: fase 1 memakai mesin rekomendasi berbasis tabel sambil mengumpulkan data, lalu di fase 2+ dilatih **model prediksi dosis milik MGI** dari data tersebut (model data tabel biasa, bisa dijalankan di server biasa tanpa GPU). Kalau Anda setuju, Q-BY-2 (biaya LLM) tidak relevan untuk fase 1.
-> **Konfirmasi:**
+> **Hasil:** Disetujui lewat jawaban Q-M04-6 (1 Des): fase 1 **tanpa LLM** dan tanpa penyedia AI. "AI" fase 1 adalah mesin rekomendasi dosis berbasis tabel + data wilayah. Chat AI dan model AI milik MGI dikerjakan di fase berikutnya dari data uji coba.
 
 > [!todo] Q-M04-5 · konfirmasi: owner
 > Tanya dengan **suara** perlu ada di fase 1? Rekomendasi: ditunda, karena butuh uji khusus untuk bahasa Jawa.

@@ -15,6 +15,7 @@ Pemilik vault berperan sebagai PM sekaligus analis sistem. Semua isi berbahasa I
 - `01 Sumber Owner/` — prototipe HTML & dokumen rancangan asli owner. **Jangan diubah.**
 - `02 Modul/` — satu catatan per modul. `M01–M25` dari owner, `U01…` usulan baru.
 - `03 Platform & Arsitektur/`, `04 Celah & Usulan Baru/`, `05 Rencana & Biaya/`, `06 Penawaran/`.
+- `06 Penawaran/Ringkasan Rancangan Fase 1.md` — semua rancangan dalam 1 dokumen untuk owner. **Perbarui kalau rancangan berubah**, lalu cetak ulang PDF-nya: `bash "06 Penawaran/sumber pdf/buat-pdf-ringkasan.sh"`.
 
 ## Properti catatan modul
 | Properti | Nilai |

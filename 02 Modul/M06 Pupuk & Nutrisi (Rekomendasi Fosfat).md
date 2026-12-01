@@ -25,6 +25,9 @@ Inti fase 1. Dari data petak, tanaman, dan kondisi tanah, aplikasi menghitung ke
 | **1. Kalkulator dosis** (aturan pasti) | Menghitung kg P₂O₅/ha → kg PrimePhos → jumlah karung untuk luas petak | Angkanya harus sama setiap kali dihitung dan bisa dipertanggungjawabkan. Tabel acuannya disusun agronom dan bisa diubah admin tanpa mengubah kode. |
 | **2. Penjelasan** | Menjelaskan alasan, waktu, dan cara pemupukan, serta menyebut sumber | Fase 1 memakai **template teks** (tanpa LLM, lihat Q-M04-6). Chat AI menyusul di [[M04 Asisten AI]], dan tetap hanya mengutip angka dari kalkulator. |
 
+### Sumber angka dosis
+Urutannya: (1) **data uji coba PrimePhos** di daerah yang sudah diuji (Q-M06-7), (2) acuan dosis Kementan per kecamatan, (3) penilaian agronom untuk komoditas yang belum punya acuan. Semuanya disetujui agronom sebelum dipakai.
+
 ### Alur hitung (usulan, perlu disetujui agronom)
 1. Ambil kebutuhan **P₂O₅ (kg/ha)** dari tabel: komoditas × status hara P × kecamatan.
    Kalau acuan Kementan menulis dosis dalam kg SP-36/ha: P₂O₅ = kg SP-36 × 0,36.
@@ -49,6 +52,7 @@ Inti fase 1. Dari data petak, tanaman, dan kondisi tanah, aplikasi menghitung ke
 3. ~~Pembanding pupuk P lain per kg P₂O₅~~ → menunggu Q-M06-6.
 4. Label **"perkiraan"** kalau tidak ada data uji petak (hampir selalu di fase 1).
 5. Tombol **"Masukkan ke keranjang"** yang langsung ke [[M16 Pasar Input (E-commerce)]], dengan jumlah kemasan sudah terisi.
+6. **Contoh hasil uji coba** PrimePhos (dosis, foto, hasil panen) dari daerah yang sudah diuji, kalau owner mengizinkan (Q-M06-7).
 
 ### Di web admin
 - Kelola tabel acuan dosis per tanaman × status P tanah × kecamatan. Tabel berversi dan mencatat nama penyetuju.
@@ -57,7 +61,7 @@ Inti fase 1. Dari data petak, tanaman, dan kondisi tanah, aplikasi menghitung ke
 
 ## Celah yang belum dikonsep owner
 - **Kadar P₂O₅ resmi belum ada** (dok. owner §13 no. 1). Tanpa angka ini kalkulator tidak bisa menghitung jumlah karung. **Penghambat utama.**
-- **Tabel acuan dosis per tanaman belum ada.** Siapa yang menyusun dan kapan? Acuan Kementan per kecamatan bisa menjadi titik awal.
+- **Tabel acuan dosis per tanaman belum ada.** Siapa yang menyusun dan kapan? Data uji coba PrimePhos (Q-M06-7) dan acuan Kementan per kecamatan bisa menjadi titik awal.
 - **Sebagian besar petani tidak punya hasil uji tanah.** → *Sementara: default dari data hara wilayah, berlabel perkiraan (Q-M06-5, Q-M07-1).*
 - **Bertentangan dengan prinsip owner no. 8.** Dokumen owner meminta aplikasi bebas merek dan menampilkan pembanding SP-36, sedangkan PM mengusulkan tidak menyarankan produk lain (Q-M06-4). Perlu keputusan owner (Q-M06-6).
 - Prototipe juga punya jadwal pupuk susulan (pupuk lain). Apakah fase 1 menghitung N dan K juga? (Q-M06-3)
@@ -68,16 +72,21 @@ Inti fase 1. Dari data petak, tanaman, dan kondisi tanah, aplikasi menghitung ke
 > Pilihan: (a) tanpa pembanding sama sekali; (b) pembanding harga per kg P₂O₅ tampil sebagai info, tanpa tombol beli. Rekomendasi: **(a)** untuk fase 1, lebih sederhana dan sesuai tujuan bisnis. Prinsip no. 8 lalu perlu diubah owner secara sadar.
 > **Jawab:**
 
+> [!question] Q-M06-7 · untuk: owner
+> Uji coba PrimePhos yang sudah berjalan: di **desa/kecamatan mana**, **tanaman apa**, **dosis berapa per ha**, berapa luasnya, dan apa hasilnya dibanding tanpa PrimePhos (hasil panen, foto, data tanah kalau ada)? Bentuk datanya apa (laporan, Excel, foto)? Bolehkah hasilnya ditampilkan ke petani di aplikasi?
+> Rekomendasi: data mentahnya dikirim paling lambat **18 Des 2026**. Dipakai sebagai dasar tabel dosis dan sebagai contoh hasil di aplikasi.
+> **Jawab:**
+
 > [!todo] Q-M06-1 · konfirmasi: owner
 > Kapan **kadar P₂O₅ resmi** dari lab keluar? Ini penghambat kalkulator.
 > **Jawab PM:** ini saya nanti akan konfirmasikan lagi ke owner, soalnya saya selaku developer masih belum dapat data pemahaman dari owner lebih lanjut lagi
-> **Analisis:** Masih penghambat utama, dibutuhkan paling lambat **24 Des 2026** (lihat [[Jadwal 8 Minggu]]). Minta hasil lab lengkapnya, bukan hanya satu angka: kadar P₂O₅ total dan yang tersedia bagi tanaman. Jumlah karung berbanding terbalik dengan kadar ini.
+> **Analisis:** Masih penghambat utama, dibutuhkan paling lambat **8 Jan 2027** (lihat [[Jadwal Fase 1]]). Minta hasil lab lengkapnya, bukan hanya satu angka: kadar P₂O₅ total dan yang tersedia bagi tanaman. Jumlah karung berbanding terbalik dengan kadar ini.
 > **Konfirmasi:**
 
 > [!todo] Q-M06-2 · konfirmasi: owner
 > Siapa yang menyusun **tabel acuan dosis** dan kapan siap? Rekomendasi: paling lambat minggu ke-3 pengerjaan.
 > **Jawab PM:** oke nanti saya tanyakan juga, pokoknya terkait aturan pemakaian lalu pemahaman materi dll masih belum ada sama sekali saya
-> **Analisis:** Tidak perlu dari nol. Kementan sudah menerbitkan **dosis pupuk N, P, K per kecamatan** untuk padi, jagung, dan kedelai di lahan sawah (edisi dan isi untuk Mojokerto cek ulang). Agronom tinggal mengonversinya ke PrimePhos dan menambah komoditas lain (tebu, cabai). Tenggat tetap 24 Des 2026.
+> **Analisis:** Tidak perlu dari nol. Kementan sudah menerbitkan **dosis pupuk N, P, K per kecamatan** untuk padi, jagung, dan kedelai di lahan sawah (edisi dan isi untuk Mojokerto cek ulang). Agronom tinggal mengonversinya ke PrimePhos dan menambah komoditas lain (tebu, cabai). Tenggat **8 Jan 2027**. Data uji coba PrimePhos (Q-M06-7) bisa menjadi titik awal untuk komoditas yang sudah diuji.
 > **Konfirmasi:**
 
 > [!todo] Q-M06-3 · konfirmasi: owner

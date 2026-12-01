@@ -34,7 +34,7 @@ Estimasi di properti memakai **Model A**. Arah sementara (PM): **Model A**, hany
 ## Usulan isi fase 1
 | Fitur | Platform | Catatan |
 |---|---|---|
-| Katalog produk | App | **PrimePhos saja**, beberapa kemasan (misalnya 20 kg dan 50 kg, Q-M16-2). Kadar, nomor pendaftaran pupuk, cara pakai, foto |
+| Katalog produk | App | **PrimePhos saja**, beberapa kemasan (misalnya 20 kg dan 50 kg, Q-M16-2). Kadar, nomor pendaftaran pupuk, cara pakai, foto, dan hasil uji coba PrimePhos kalau owner mengizinkan (Q-M06-7) |
 | Keranjang & checkout | App | Harga dikunci saat pesan. Bisa terisi otomatis dari rekomendasi [[M06 Pupuk & Nutrisi (Rekomendasi Fosfat)]] |
 | Pilih cara ambil | App | Ambil di titik ambil MGI, atau **diantar** dalam radius tertentu dengan ongkir per desa/zona (Q-M16-3, Q-M16-7) |
 | Pembayaran | App | Online lewat payment gateway, ditambah tunai saat ambil/antar kalau disetujui. Lihat [[M14 Pembayaran Digital]] |

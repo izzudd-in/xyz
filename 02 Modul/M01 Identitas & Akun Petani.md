@@ -30,6 +30,7 @@ Pintu masuk ke semua fitur: daftar, masuk dengan OTP, profil, nomor anggota, dan
 | Persetujuan data (berversi, bisa dicabut) | App | Prinsip owner no. 1 & UU PDP |
 | Hapus akun | App | Wajib untuk aplikasi di Google Play yang punya fitur daftar akun |
 | Permintaan unduh data | App → web admin | Fase 1: diproses manual oleh admin |
+| Tombol bantuan WhatsApp CS | App | Membuka chat ke nomor WhatsApp CS atas nama MGI (Q-ID-1 ✅, Q-CL-2) |
 | Kelola pengguna & peran | Web admin | Peran hanya diberikan admin |
 
 ## Ditunda
@@ -71,7 +72,7 @@ Pintu masuk ke semua fitur: daftar, masuk dengan OTP, profil, nomor anggota, dan
 > [!todo] Q-M01-5 · konfirmasi: owner
 > Siapa yang menyiapkan teks **Kebijakan Privasi** dan **Syarat Layanan**, dan kapan siap? Keduanya dibutuhkan sebelum rilis.
 > **Jawab PM:** biar nanti disiapkan dari kita aja (developer)
-> **Analisis:** Developer menyusun draf, tapi **PT MGI tetap harus menyetujuinya**, karena MGI adalah pengendali data menurut UU PDP. Draf perlu disetujui paling lambat 15 Jan 2027, sebelum uji tertutup Play Store (lihat [[Jadwal 8 Minggu]]).
+> **Analisis:** Developer menyusun draf, tapi **PT MGI tetap harus menyetujuinya**, karena MGI adalah pengendali data menurut UU PDP. Draf perlu disetujui paling lambat **5 Feb 2027**, sebelum uji tertutup Google Play (lihat [[Jadwal Fase 1]]).
 > **Konfirmasi:**
 
 ## Terkait
