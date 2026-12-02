@@ -37,7 +37,7 @@ Database berada **di dalam VPS yang sama** dengan backend dan web admin. Untuk �
 ## Layanan pihak ketiga
 | Layanan | Untuk | Status |
 |---|---|---|
-| WhatsApp Business API / SMS | OTP & notifikasi | Penyedia belum dipilih (Q-M01-4) |
+| ~~WhatsApp Business API / SMS~~ | ~~OTP~~ | Tidak dipakai: fase 1 tanpa OTP (Q-M01-4, 2 Des) |
 | VPS di pusat data Indonesia | Server, database, foto | Penyedia dipilih di masa persiapan (harga cek ulang) |
 | Penyimpanan backup | Salinan harian di luar VPS | Harga cek ulang |
 | Payment gateway berizin | Bayar pesanan | Tergantung Q-M14-1 |
@@ -79,7 +79,8 @@ Database berada **di dalam VPS yang sama** dengan backend dan web admin. Untuk �
 > **Jawab:** oke saya agak bingung terkait server, sepertinya pakai vps saja, dan vps ini apakah dengan databasenya juga di dalamnya atau bagaimana, menurut anda dalam fase 1 ini misal pakai vps saja apakah masih aman
 > **Hasil:** **VPS di pusat data Indonesia.** Database PostgreSQL + PostGIS berada di VPS yang sama, backend TypeScript. Aman untuk skala fase 1 asalkan ada backup harian di luar VPS (lihat *Server fase 1*). Konsekuensinya: login OTP, unggah foto, backup, dan keamanan server dikerjakan sendiri, jadi estimasi [[U02 Fondasi Teknis & Rilis|U02]] naik ±5 hari. Biaya VPS dibayar owner (harga cek ulang).
 
-> [!question] Q-PL-4 · untuk: owner
+> [!success] Q-PL-4 · untuk: owner
 > Dokumen owner §6 menyebut **Flutter + Supabase** "sudah disepakati". Tim mengusulkan **React Native + Next.js + VPS di Indonesia**. Setuju?
 > Alasan: satu bahasa untuk app, web, dan server sehingga tim kecil bekerja lebih cepat; data tersimpan di Indonesia; biaya server tetap per bulan dalam rupiah; semua akun atas nama PT MGI. Aplikasi tetap bisa dibuat untuk iPhone nanti dari kode yang sama.
-> **Jawab:**
+> **Jawab:** iya tidak menggunakan supabase tapi pakai vps saja, dan bahasanya sesuaikan dengan developer
+> **Hasil:** Disetujui: tanpa Supabase, server VPS. Teknologi mengikuti developer: React Native, Next.js, TypeScript.

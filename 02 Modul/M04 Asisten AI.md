@@ -1,14 +1,19 @@
 ---
-fase: Fase 1
-prioritas: inti
+fase: Nanti
+prioritas:
 platform: [app-petani, web-admin, server]
-status: perlu-jawab
-estimasi_hari: 2
+status: fix
+estimasi_hari:
 tahap_owner: "2"
 ---
 # M04 Asisten AI (AI Tani)
 
 Harapan owner (disampaikan PM, Q-M04-3): petani tahu **berapa PrimePhos yang dibutuhkan** tanamannya, sesuai wilayah, jenis tanaman, dan kondisi tanah. Fase 1 hanya teks (Q-M04-5).
+
+> [!important] 2 Des: modul ini pindah ke **fase berikutnya** (Q-M04-6)
+> Fase 1 tidak memakai AI. Rekomendasi pupuk memakai **rumus tetap yang diisi agronom** di [[M06 Pupuk & Nutrisi (Rekomendasi Fosfat)|M06]]. Pencatatan data latih dan tinjauan agronom juga ditunda. Isi di bawah ini menjadi bahan fase berikutnya.
+
+Catatan PM (2 Des): sistem yang digunakan di fase 1 itu bukan ai, tapi pakai rumus tetap, jadi informasi mengenai rumus penggunaan itu tidak menjadi souce of truth bagi petani untuk penggunaan/pembelian pupuknya, jadi sistem hanya memberikan rekomendasi saran penggunaan untuk 1 lahan yang dimiliki petani beserta komoditinya, jadi misal sistem memberi rekomendasi 100kg untuk 1 ha dan user petani membeli 200kg tidak masalah yang penting sistem sudah memberikan rekomendasi penggunaan yang sudah ada
 
 ## Yang sudah ada di prototipe owner
 - Tab AI: tanya lewat teks dan suara. Hasil transkripsi suara ditampilkan dulu untuk dikonfirmasi.
@@ -62,30 +67,34 @@ Estimasi M04 turun dari ±7 menjadi **±2 hari** (pencatatan data latih + layar 
 - **Ekspektasi "AI".** Owner mungkin membayangkan chatbot. Perlu disepakati bahwa "AI" di fase 1 berupa rekomendasi pintar dari data (Q-M04-6).
 
 ## Pertanyaan
-> [!todo] Q-M04-6 · konfirmasi: owner
+> [!success] Q-M04-6 · konfirmasi: owner
 > Setuju "AI" di fase 1 berupa **rekomendasi dosis PrimePhos** dari data petak dan wilayah (tanpa chat), sementara chat AI dan model AI milik MGI menyusul setelah data dan materi terkumpul?
 > Rekomendasi: **ya**. Lebih cepat dibangun, angkanya bisa dipertanggungjawabkan, tidak ada biaya AI bulanan, dan sejak hari pertama aplikasi sudah mengumpulkan data untuk melatih AI sendiri.
 > **Jawab PM:** iya benar, jadi fase saat ini hanya untuk rekomendasi dosis yang sudah diuji berdasarkan data petak yang sudah ada, karena sudah ada 1 daerah yang sudah diuji coba menggunakan produk ini yang nantinya akan digunakan juga sebagai contoh hasil implementasi langsungnya, dan terkait chat ai itu akan dikerjakan di fase selanjutnya bukan sekarang dengan data pendukung yang sudah ada
 > **Analisis:** Sejalan dengan rekomendasi. Konsep AI fase 1 dikunci di sisi tim: rekomendasi dosis tanpa chat (M04 ±2 hari, tanpa biaya LLM). Info baru yang penting: sudah ada **1 daerah uji coba PrimePhos**. Datanya bisa menjadi dasar tabel dosis dan bukti hasil untuk petani, jadi perlu diminta lengkap (Q-M06-7). Uji coba biasanya hanya mencakup sedikit komoditas dan lokasi, jadi komoditas lain tetap butuh tabel dari agronom atau acuan Kementan.
-> **Konfirmasi:**
+> **Konfirmasi:** ada perubahan, untuk ai ini akan didevelop di tahap selanjutnya, jadi untuk fase 1 itu pakai rumus tetap yang sudah diisi oleh agronom, jadi datanya mengambil dari sana saja
+> **Hasil:** **AI tidak masuk fase 1.** Fase 1 memakai rumus tetap yang diisi agronom (lihat [[M06 Pupuk & Nutrisi (Rekomendasi Fosfat)|M06]]). Chat AI dan model AI di fase berikutnya. Modul ini pindah ke `Nanti`.
 
-> [!todo] Q-M04-1 · konfirmasi: owner
+> [!success] Q-M04-1 · konfirmasi: owner
 > Siapa **agronom** yang menyiapkan dan menyetujui materi, sekaligus menjawab rujukan? Berapa lama waktu respons yang dijanjikan ke petani (misalnya 1×24 jam)?
 > **Jawab PM:** nah sebenarnya terkait ai ini perlu dimatangkan lagi konsepnya, saya awalnya mau mengonsep untuk membuat llm atau model sendiri yang sudah dilatih berdasarkan dataset ataupun data pendukung termasuk persetujuan dari agronomnya sebagai ahli dalam bidangnya, tapi ini perlu penyesuaian lagi, soalnya masih belum ada agronomnya, tapi sepertinya akan mencari, cuman ya gitu paling hanya 1 saja yang memang itu sudah paham dengan lahan di mojokertonya, dan terkait waktu merespon ini saya masih agak bingung konsepnya mau dibuat seperti apa, apakah sebagai feedback atau masukan untuk nantinya ai itu dilatih lagi dengan inputan yang terbaru atau bagaimana, nanti diskusikan lagi terkait hal ini 
 > **Analisis:** Lihat *Peran agronom* di atas. Satu agronom lokal cukup, dan perannya memang sebagai **pemberi masukan untuk tabel dan data latih**, bukan penjawab chat. Jadi tidak perlu janji waktu respons di fase 1. Yang perlu dari owner: siapa agronomnya, mulai kapan, dan siapa yang membayar.
-> **Konfirmasi:**
+> **Konfirmasi:** masih belum ada fitur untuk ini di fase 1 karena masih belum ada chatnya
+> **Hasil:** Tidak ada fitur agronom menjawab petani di fase 1, karena tidak ada chat. Tinjauan rekomendasi juga ditunda. Peran agronom fase 1: mengisi komoditas, rumus, takaran, dan hasil uji tanah di web admin.
 
-> [!todo] Q-M04-2 · konfirmasi: owner
+> [!success] Q-M04-2 · konfirmasi: owner
 > Materi apa yang **sudah ada**? Contoh: brosur & hasil uji PrimePhos, panduan budidaya, acuan pemupukan Kementan, hasil uji lapang.
 > **Jawab PM:** ini masih belum ada datanya sama sekali saya, besok akan saya tanyakan, tapi sepertinya tidak banyak data pendukungnya, kalo data terkait primephosnya itu harusnya punya sih, cuman data terkait general seperti luas lahan lalu materi tiap2 tanaman itu butuh berapa dll itu kayaknya ga ada dan akan mencari dulu 
 > **Analisis:** Minimal yang dibutuhkan fase 1: (1) **data produk PrimePhos**: hasil lab kadar P₂O₅, nomor pendaftaran pupuk, kemasan, cara pakai, hasil uji lapang kalau ada; (2) **acuan dosis umum per tanaman**: tidak perlu dicari dari nol, karena Kementan sudah menerbitkan buku dosis pupuk N, P, K per kecamatan untuk padi, jagung, dan kedelai di lahan sawah (edisi terbaru cek ulang). Data luas lahan tidak perlu dari owner, karena berasal dari petak yang didaftarkan.
-> **Konfirmasi:**
+> **Konfirmasi:** ini akan disiapkan nantinya karena masih on going untuk testing awalnya
+> **Hasil:** Materi dan data disiapkan owner. Masih menunggu uji coba awal yang sedang berjalan.
 
-> [!todo] Q-M04-3 · konfirmasi: owner
+> [!success] Q-M04-3 · konfirmasi: owner
 > AI hanya menjawab soal **pupuk & nutrisi**, atau juga hama, cuaca, dan harga? Rekomendasi fase 1: pupuk & nutrisi, ditambah budidaya umum sejauh materinya ada.
 > **Jawab PM:** benar fase 1 itu cukup berapa pupuk dan nutrisinya, jadi kurang lebih harapan owner itu nanti ai ini bisa digunakan petani untuk menentukan berapa total jumlah pupuk primephos yang akan digunakan di tanamannya disesuaikan dengan wilayah kondisi geografis lalu tipe tanamannya kadar tanah air dll yang dimana itu nanti sudah ditrain di ainya ini
 > **Analisis:** Sejalan. Jawaban ini menegaskan bahwa inti fase 1 adalah **angka dosis PrimePhos**, sehingga konsepnya diarahkan ke mesin rekomendasi (lihat Q-M04-6).
-> **Konfirmasi:**
+> **Konfirmasi:** di skip dulu, tidak masuk fase 1, jadi fase 1 cukup pakai rumus tetap dari agronom
+> **Hasil:** Tidak masuk fase 1. Fase 1 cukup rumus tetap dari agronom.
 
 > [!success] Q-M04-4 · untuk: Anda
 > Penyedia AI (LLM) mana yang dipakai? Biayanya dihitung per pertanyaan, jadi perlu perkiraan jumlah petani dan pertanyaan per hari (Q-BY-2).
@@ -93,11 +102,12 @@ Estimasi M04 turun dari ±7 menjadi **±2 hari** (pencatatan data latih + layar 
 > **Analisis:** **Bisa dirancang sendiri, tapi bentuknya bukan LLM.** Lihat tabel *Konsep AI*. Membangun LLM sendiri tidak sebanding biayanya dan tetap tidak menjawab soal dosis. Yang realistis: fase 1 memakai mesin rekomendasi berbasis tabel sambil mengumpulkan data, lalu di fase 2+ dilatih **model prediksi dosis milik MGI** dari data tersebut (model data tabel biasa, bisa dijalankan di server biasa tanpa GPU). Kalau Anda setuju, Q-BY-2 (biaya LLM) tidak relevan untuk fase 1.
 > **Hasil:** Disetujui lewat jawaban Q-M04-6 (1 Des): fase 1 **tanpa LLM** dan tanpa penyedia AI. "AI" fase 1 adalah mesin rekomendasi dosis berbasis tabel + data wilayah. Chat AI dan model AI milik MGI dikerjakan di fase berikutnya dari data uji coba.
 
-> [!todo] Q-M04-5 · konfirmasi: owner
+> [!success] Q-M04-5 · konfirmasi: owner
 > Tanya dengan **suara** perlu ada di fase 1? Rekomendasi: ditunda, karena butuh uji khusus untuk bahasa Jawa.
 > **Jawab PM:** ngga di fase 1, untuk voice gambar dll itu fase berikutnya, pokoknya fase 1 hanya berupa text saja,
 > **Analisis:** Sejalan dengan rekomendasi.
-> **Konfirmasi:**
+> **Konfirmasi:** bukan di fase 1
+> **Hasil:** Suara dan gambar bukan fase 1.
 
 ## Terkait
 [[M06 Pupuk & Nutrisi (Rekomendasi Fosfat)]] · [[M07 Kesuburan Tanah]] · [[U01 Web Admin & Back-office]]

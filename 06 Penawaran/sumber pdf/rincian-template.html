@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>$pagetitle$</title>
+<style>
+@page {
+  size: A4;
+  margin: 16mm 15mm 17mm;
+  @bottom-left { content: "PrimePhos Tani (nama kerja) · Rincian Fase 1 · 2 Des 2026"; font: 7.5pt "Segoe UI", Arial, sans-serif; color: #6E5847; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt "Segoe UI", Arial, sans-serif; color: #6E5847; }
+}
+@page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+:root { --g:#1B6B30; --gl:#EEF7E8; --ink:#2A1A10; --mut:#6E5847; --ln:#E6DCCE; --bg:#FBF8F3; --s:#4A2C1A; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.3pt; line-height: 1.45; color: var(--ink); }
+
+.cover { height: 296mm; display: flex; flex-direction: column; break-after: page; }
+.cover-top { background: var(--g); color: #fff; padding: 34mm 22mm 20mm; flex: 1; display: flex; flex-direction: column; }
+.cover .eyebrow { font-size: 10pt; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+.cover .brand { font-size: 34pt; font-weight: 700; line-height: 1.1; margin-top: 6mm; }
+.cover .title { font-size: 22pt; font-weight: 300; margin-top: 2mm; }
+.cover .sub { font-size: 11pt; max-width: 140mm; margin-top: 10mm; opacity: .92; line-height: 1.55; }
+.cover .flow { margin-top: auto; font-size: 12.5pt; border-left: 3px solid #fff; padding-left: 5mm; opacity: .95; }
+.cover-bottom { background: var(--bg); padding: 14mm 22mm 18mm; }
+.cover-bottom table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 0; }
+.cover-bottom td { padding: 2mm 0; border-bottom: 1px solid var(--ln); vertical-align: top; background: none !important; }
+.cover-bottom td:first-child { width: 42mm; color: var(--mut); }
+
+h2 { font-size: 15pt; color: var(--g); margin: 9mm 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid var(--g); break-after: avoid; }
+h3 { font-size: 10.5pt; color: var(--s); margin: 5mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; }
+ul { margin: 0 0 3mm; padding-left: 5mm; }
+blockquote { margin: 0 0 4mm; padding: 3mm 4mm; background: var(--gl); border-left: 3px solid var(--g); }
+blockquote p { margin: 0; }
+code { font-family: Consolas, monospace; font-size: 8.4pt; background: #F3EFE8; padding: 0 1mm; border-radius: 2px; }
+strong { color: #1d120a; }
+
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 8.5pt; }
+thead { display: table-header-group; }
+th { background: var(--g); color: #fff; text-align: left; padding: 1.6mm 2mm; font-weight: 600; }
+td { padding: 1.4mm 2mm; border-bottom: 1px solid var(--ln); vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: var(--bg); }
+td:last-child:empty { border-left: 1px dashed var(--ln); height: 8mm; }
+.pb { break-before: page; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="cover-top">
+    <div class="eyebrow">Untuk owner · 2 Desember 2026</div>
+    <div class="brand">PrimePhos Tani</div>
+    <div class="title">Rincian Pekerjaan &amp; Harga Fase 1</div>
+    <div class="sub">Layanan digital keanggotaan petani: alur, fitur per layanan, jadwal, harga per layanan, dan data yang dibutuhkan dari owner.</div>
+    <div class="flow">Daftar anggota → verifikasi petugas → catat lahan → rekomendasi pupuk → pesan PrimePhos</div>
+  </div>
+  <div class="cover-bottom">
+    <table>
+      <tr><td>Untuk</td><td>Owner</td></tr>
+      <tr><td>Disusun oleh</td><td>Tim pengembang</td></tr>
+      <tr><td>Nama</td><td>Nama aplikasi dan nama perusahaan layanan digital menyusul. "PrimePhos Tani" adalah nama kerja</td></tr>
+      <tr><td>Dasar</td><td>Hasil rapat dengan owner, 1 Desember 2026</td></tr>
+    </table>
+  </div>
+</section>
+$body$
+</body>
+</html>

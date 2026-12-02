@@ -15,7 +15,9 @@ Pemilik vault berperan sebagai PM sekaligus analis sistem. Semua isi berbahasa I
 - `01 Sumber Owner/` — prototipe HTML & dokumen rancangan asli owner. **Jangan diubah.**
 - `02 Modul/` — satu catatan per modul. `M01–M25` dari owner, `U01…` usulan baru.
 - `03 Platform & Arsitektur/`, `04 Celah & Usulan Baru/`, `05 Rencana & Biaya/`, `06 Penawaran/`.
-- `06 Penawaran/Ringkasan Rancangan Fase 1.md` — semua rancangan dalam 1 dokumen untuk owner. **Perbarui kalau rancangan berubah**, lalu cetak ulang PDF-nya: `bash "06 Penawaran/sumber pdf/buat-pdf-ringkasan.sh"`.
+- `06 Penawaran/Rincian Fase 1 untuk Owner.md` — dokumen owner: fitur per layanan, jadwal, harga per layanan. **Perbarui kalau rancangan berubah**, lalu cetak ulang PDF-nya: `bash "06 Penawaran/sumber pdf/buat-pdf-rincian.sh"`.
+- `06 Penawaran/Ringkasan Rancangan Fase 1.md` — bahan rapat 1 Des, arsip. Tidak diperbarui lagi.
+- Layanan digital ini milik **PT baru** (bukan PT MGI), nama PT dan nama aplikasi menyusul. "PrimePhos Tani" hanya nama kerja.
 
 ## Properti catatan modul
 | Properti | Nilai |

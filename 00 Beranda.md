@@ -1,8 +1,8 @@
 # PrimePhos Tani — Rancangan Fase 1
 
-> [!abstract] Ruang kerja perencanaan fase 1 (±2 bulan) untuk penawaran ke owner (PT Madura Guano Industri).
-> Rapat berikutnya dengan owner: **Selasa, 1 Desember 2026 (malam)** → [[Agenda Rapat Senin]]
-> **Semua rancangan dalam 1 dokumen (bahan rapat):** [[Ringkasan Rancangan Fase 1]] · PDF: [[PrimePhos Tani - Ringkasan Rancangan Fase 1.pdf]]
+> [!abstract] Ruang kerja perencanaan fase 1 (±2 bulan). Layanan digital keanggotaan petani di bawah **PT baru** (bukan PT MGI). Nama PT dan nama aplikasi menyusul, "PrimePhos Tani" adalah nama kerja.
+> **Dokumen untuk owner (2 Des):** [[Rincian Fase 1 untuk Owner]] · PDF: [[PrimePhos Tani - Rincian Fase 1.pdf]]
+> Bahan rapat 1 Des (sudah lewat, sebagian isinya berubah): [[Ringkasan Rancangan Fase 1]]
 > Pertanyaan yang belum terjawab, dalam satu halaman: [[00 Pertanyaan Terbuka]]
 
 ## Ringkasan
@@ -26,7 +26,7 @@ Kolom diambil dari properti tiap catatan di `02 Modul`. Ubah properti di catatan
 ![[Peta Modul.base]]
 
 ## Urutan baca yang disarankan
-1. [[Ringkasan Rancangan Fase 1]] — semua rancangan dalam satu dokumen
+1. [[Rincian Fase 1 untuk Owner]] — dokumen owner terbaru (2 Des)
 2. [[Alur Utama Fase 1]] — gambaran besar
 3. Modul inti: [[M01 Identitas & Akun Petani]] → [[M02 Manajemen Lahan]] → [[M22 Manajemen Jaringan (Petugas & Verifikasi)]] → [[M06 Pupuk & Nutrisi (Rekomendasi Fosfat)]] → [[M04 Asisten AI]] → [[M16 Pasar Input (E-commerce)]]
 4. [[Celah Prototipe Owner]] dan [[Ide Fitur Lanjutan]]

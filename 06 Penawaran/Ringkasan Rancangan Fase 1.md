@@ -1,5 +1,7 @@
 # PrimePhos Tani — Ringkasan Rancangan Fase 1
 
+%% 2 Des 2026: dokumen ini bahan rapat 1 Des dan sudah lewat. Rancangan terbaru untuk owner ada di [[Rincian Fase 1 untuk Owner]]. Catatan ini tidak diperbarui lagi. %%
+
 Bahan rapat dengan owner (PT Madura Guano Industri) · versi 1 Desember 2026 · draf usulan tim pengembang
 
 > Semua isi dokumen ini adalah **usulan**. Jawaban di dalamnya ditulis tim pengembang dan baru berlaku setelah owner setuju. Prototipe HTML owner dipakai sebagai acuan konsep dan alur, bukan acuan produksi: aplikasi, web admin, dan server dibangun baru. Hal yang perlu owner putuskan ada di **bagian 9–11**.

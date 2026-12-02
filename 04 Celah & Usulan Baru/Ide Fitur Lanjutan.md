@@ -16,4 +16,5 @@ Usulan tambahan. Kolom "Fase" sudah diputuskan PM (Q-ID-1 ✅) dan disampaikan k
 > [!success] Q-ID-1 · untuk: Anda
 > Ide mana yang mau ditawarkan ke owner sebagai nilai tambah? Rekomendasi: "Rekomendasi → keranjang" dan "Tombol CS" masuk fase 1, sisanya jadi daftar fase 2 supaya owner melihat peta jalan ke depan.
 > **Jawab:** (dipilih di sesi 1 Des) Tombol CS di fase 1, sisanya jadi peta jalan.
-> **Hasil:** Fase 1: rekomendasi → keranjang dan tombol CS WhatsApp. Ide lainnya masuk peta jalan fase 2 di [[Ringkasan Rancangan Fase 1]].
+> **Hasil:** Fase 1: rekomendasi → keranjang dan tombol CS WhatsApp. Ide lainnya masuk peta jalan fase 2 di [[Ringkasan Rancangan Fase 1]]. untuk ide ini, keranjang itu tidak perlu, jadi user bisa menginputkan berapapun, dan terkait cs itu juga tidak perlu
+> **Hasil 2 Des:** *(2 Des)* **Tanpa keranjang**: petani langsung mengisi jumlah berapa pun saat memesan. **Tanpa tombol CS** (Q-CL-2).

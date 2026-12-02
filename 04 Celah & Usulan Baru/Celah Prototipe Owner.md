@@ -30,23 +30,26 @@ Hal-hal yang belum disiapkan di prototipe dan dokumen owner. Celah yang khusus s
 - **Waktu:** rilis uji coba kini **22 Feb 2027** (Q-BY-6). Rekomendasi pupuk dasar paling berguna menjelang olah tanah. Kalau olah tanah musim berikutnya di Kemlagi jatuh sekitar Maret, rekomendasi masih sempat dipakai. Perlu dikonfirmasi owner (Q-CL-3).
 
 ## Pertanyaan
-> [!todo] Q-CL-1 · konfirmasi: owner
+> [!success] Q-CL-1 · konfirmasi: owner
 > Siapa **penanggung jawab dari pihak owner** yang menyiapkan item penghambat di tabel 1?
 > **Jawab PM:** ini akan saya lakukan juga selaku developer, jadi nantinya yang mengurus ini juga saya, bukan hanya code saja, tapi sistem analis dan juga persiapan dokumen atau apapun itu include di saya juga
 > **Analisis:** Pengurusan dan koordinasi bisa dipegang PM, tetapi **isi** penghambat utama tetap harus datang dari pihak lain: kadar P₂O₅ dari lab, tabel dosis dari agronom, dan persetujuan kebijakan privasi dari direksi MGI. Yang perlu dari owner: siapa pemberi data atau penanda tangan untuk tiap item. Pekerjaan non-kode ini (koordinasi, dokumen, akun) ikut dihitung di harga.
-> **Konfirmasi:**
+> **Konfirmasi:**iya benar
+> **Hasil:** Koordinasi dipegang PM. Isi datanya tetap dari lab, agronom, dan owner.
 
-> [!todo] Q-CL-2 · konfirmasi: owner
+> [!success] Q-CL-2 · konfirmasi: owner
 > Setelah rilis, siapa yang menjadi **CS untuk petani**?
 > **Jawab PM:** nanti dari tim mgi termasuk saya dan juga beberapa kenalan dari petani langsung cuman ini di tahap pengenalan awal saja, sepertinya kalo udah running auto pilot nanti akan ngehire orang
 > **Analisis:** Tombol CS ([[Ide Fitur Lanjutan]]) butuh **satu nomor WhatsApp atas nama MGI**, bukan nomor pribadi, supaya mudah dialihkan ke staf CS nanti. Masa "pengenalan awal" sebaiknya diberi batas, misalnya selama uji coba. Kalau PM tetap menjadi CS setelah masa garansi, itu masuk layanan bulanan terpisah ([[Estimasi & Harga]]).
-> **Konfirmasi:**
+> **Konfirmasi:** masih belum ada CS dari wa, jadi cs secara ga lagsung itu dari petugasnya, karena scope pengguna petaninya juga bukan yang umum, tapi yang sudah di organize oleh kita, jadi usernya itu khusus
+> **Hasil:** Tidak ada CS WhatsApp. CS dijalankan petugas, karena penggunanya petani anggota yang sudah diorganisasi. Tombol CS dihapus dari fase 1.
 
-> [!todo] Q-CL-3 · konfirmasi: owner
+> [!success] Q-CL-3 · konfirmasi: owner
 > Kapan petani Kemlagi biasanya mulai **olah tanah dan tanam** di musim berikutnya? Ini menentukan kapan rekomendasi pupuk dasar benar-benar dipakai.
 > **Jawab PM:** oke akan saya konfirmasi lagi nanti ke owner, soalnya belum tau tanggal pastinya
 > **Analisis:** Masih terbuka. Jawabannya menentukan apakah rekomendasi pupuk dasar sempat dipakai setelah rilis uji coba (rencana 22 Feb 2027). Kalau olah tanah berikutnya jatuh sebelum akhir Februari, uji rekomendasi di lapangan baru terjadi di musim sesudahnya.
-> **Konfirmasi:**
+> **Konfirmasi:** masih masa tanam sekarang, paling ya bulan depan atau februari
+> **Hasil:** Sekarang masih masa tanam. Olah tanah/tanam berikutnya sekitar **Januari atau Februari 2027**. Risiko: rilis uji coba 22 Feb bisa terlambat untuk pupuk dasar musim itu, jadi uji lapangan rekomendasi mungkin baru terjadi di musim sesudahnya.
 
 > [!success] Q-CL-4 · untuk: Anda
 > Asumsi "Claude Code penulis kode" mau dibahas **terbuka di rapat**, atau cukup lewat struktur harga? Rekomendasi: terbuka. Jelaskan bahwa AI mempercepat penulisan kode, tapi harga membayar analisis, keputusan, pengujian, dan tanggung jawab.
